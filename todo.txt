@@ -1,0 +1,420 @@
+# Project: WeBotApp Kirana Manager
+
+Build a complete, lightweight Kirana Store Management and POS Billing Software using Laravel, MySQL, Livewire and Tailwind CSS.
+
+The application is designed for Indian grocery shops, kirana stores, mini supermarkets and small retail businesses.
+
+## 1. UI/UX DESIGN
+
+Create a clean, compact and professional interface.
+
+Design requirements:
+- Light background (white and light grey).
+- Small fonts (12–14px).
+- Compact tables and forms.
+- Minimal spacing and padding.
+- Simple left sidebar navigation.
+- Fast and easy POS billing interface.
+- Responsive desktop, tablet and mobile layouts.
+- Avoid gradients, oversized cards, dark themes and unnecessary animations.
+- Optimize for everyday use by shop owners and cashiers.
+
+## 2. DASHBOARD
+
+Display:
+- Today's total sales.
+- Today's total purchases.
+- Today's estimated gross profit.
+- Total expenses.
+- Cash collected.
+- UPI collected.
+- Total customer outstanding.
+- Total supplier outstanding.
+- Total products.
+- Low-stock products.
+- Products nearing expiry.
+- Total customers.
+- Recent sales.
+- Recent purchases.
+
+Add a monthly sales chart.
+
+## 3. PRODUCT MANAGEMENT
+
+Product fields:
+- Product name.
+- SKU / Product code.
+- Barcode.
+- Category.
+- Brand.
+- Product image.
+- Description.
+- Purchase price.
+- Selling price.
+- MRP.
+- GST rate.
+- Unit of measurement.
+- Opening stock.
+- Minimum stock.
+- Product status.
+
+Support units:
+- Piece.
+- Packet.
+- Kilogram.
+- Gram.
+- Litre.
+- Millilitre.
+- Box.
+- Dozen.
+- Bundle.
+
+Support decimal quantities for products sold by weight.
+
+Allow multiple barcodes for products where necessary.
+
+## 4. PRODUCT CATEGORIES
+
+Create default categories:
+- Rice and Grains.
+- Pulses and Dal.
+- Cooking Oil.
+- Spices.
+- Dairy Products.
+- Biscuits and Snacks.
+- Beverages.
+- Personal Care.
+- Household Cleaning.
+- Packaged Foods.
+- Frozen Foods.
+- Vegetables.
+- Fruits.
+- Baby Products.
+- Other.
+
+Allow users to create, edit and delete categories.
+
+## 5. POS BILLING
+
+Create a fast, user-friendly Point of Sale interface.
+
+Features:
+- Search products by name, SKU or barcode.
+- Barcode scanner support through keyboard input.
+- Add products to cart.
+- Change quantity.
+- Support decimal quantities.
+- Apply item-level discounts.
+- Apply bill-level discounts.
+- Calculate GST.
+- Show subtotal and grand total.
+- Add customer.
+- Support walk-in customers.
+- Select payment method.
+- Print receipt immediately.
+- Save pending bills.
+- Resume pending bills.
+- Cancel bills with proper authorization.
+
+Payment methods:
+- Cash.
+- UPI.
+- Card.
+- Bank transfer.
+- Credit / Udhaar.
+- Split payments.
+
+Generate automatic invoice numbers.
+
+Provide A4 and 80mm thermal receipt formats.
+
+## 6. INVENTORY MANAGEMENT
+
+- Opening stock.
+- Stock in.
+- Stock out.
+- Automatic stock deduction after sales.
+- Stock receiving after purchases.
+- Stock adjustments.
+- Damaged goods.
+- Expired goods.
+- Sales returns.
+- Purchase returns.
+- Minimum stock alerts.
+- Batch-wise inventory.
+- Expiry date tracking.
+- Stock movement history.
+- Current stock valuation.
+
+Prevent duplicate stock deductions and maintain an auditable stock ledger.
+
+## 7. PURCHASE MANAGEMENT
+
+- Create purchase entries.
+- Select supplier.
+- Enter supplier invoice number.
+- Purchase date.
+- Add multiple products.
+- Quantity.
+- Purchase rate.
+- Discount.
+- GST.
+- Additional charges.
+- Total purchase amount.
+- Amount paid.
+- Outstanding amount.
+- Purchase payment history.
+- Receive stock.
+- Print purchase records.
+
+Support both full and partial supplier payments.
+
+## 8. SUPPLIER MANAGEMENT
+
+Fields:
+- Supplier name.
+- Contact person.
+- Mobile number.
+- Email.
+- Address.
+- GSTIN.
+- Opening balance.
+- Notes.
+
+Features:
+- Supplier purchase history.
+- Supplier ledger.
+- Payment history.
+- Outstanding balance.
+
+## 9. CUSTOMER MANAGEMENT
+
+Fields:
+- Customer name.
+- Mobile number.
+- Email.
+- Address.
+- Customer type.
+- Opening balance.
+- Notes.
+
+Features:
+- Customer purchase history.
+- Customer ledger.
+- Total purchases.
+- Outstanding balance.
+- Payment history.
+
+## 10. UDHAAR / CREDIT MANAGEMENT
+
+Create a simple digital Khata system.
+
+Features:
+- Record credit sales.
+- Customer-wise outstanding balance.
+- Partial payments.
+- Full payments.
+- Payment date.
+- Payment method.
+- Customer ledger.
+- Previous balance.
+- Current balance.
+- Due reminders.
+- WhatsApp payment reminders through an optional integration.
+- Printable customer statements.
+
+Never treat a credit sale as collected cash.
+
+## 11. RETURNS MANAGEMENT
+
+Sales returns:
+- Search original invoice.
+- Select returned products.
+- Enter return quantity.
+- Record return reason.
+- Calculate refund.
+- Update inventory according to product condition.
+- Generate credit note or refund receipt.
+
+Purchase returns:
+- Select supplier.
+- Select products.
+- Return quantity.
+- Return reason.
+- Adjust supplier balance.
+- Update inventory.
+
+## 12. EXPENSE MANAGEMENT
+
+Default categories:
+- Shop rent.
+- Electricity.
+- Employee salary.
+- Transportation.
+- Packaging.
+- Internet.
+- Maintenance.
+- Other expenses.
+
+Features:
+- Add expense.
+- Expense date.
+- Amount.
+- Payment method.
+- Description.
+- Receipt upload.
+- Expense reports.
+
+## 13. PAYMENT MANAGEMENT
+
+- Cash collection.
+- UPI collection.
+- Card payments.
+- Bank transfers.
+- Split payments.
+- Customer payments.
+- Supplier payments.
+- Payment receipts.
+- Refund tracking.
+- Daily payment summary.
+
+Maintain complete transaction history.
+
+## 14. REPORTS
+
+Create reports for:
+- Daily sales.
+- Weekly sales.
+- Monthly sales.
+- Product-wise sales.
+- Category-wise sales.
+- Gross profit estimate.
+- Purchase reports.
+- Stock reports.
+- Low-stock products.
+- Expiry reports.
+- Damaged stock.
+- Sales returns.
+- Purchase returns.
+- Customer outstanding.
+- Supplier outstanding.
+- Udhaar collection.
+- Expense reports.
+- Cash and UPI collection.
+
+Support date filters and PDF/Excel exports.
+
+## 15. SETTINGS
+
+### My Profile
+- Change name.
+- Change email.
+- Change mobile number.
+- Upload profile photo.
+
+### Security
+- Change password.
+- Verify current password.
+- Confirm new password.
+- Logout.
+
+### Shop Settings
+- Shop name.
+- Shop logo.
+- Address.
+- Mobile number.
+- Email.
+- GSTIN.
+- Invoice prefix.
+- Invoice footer.
+- Currency: INR.
+- Default GST settings.
+- Default receipt format.
+- Low-stock notification settings.
+
+## 16. USER MANAGEMENT
+
+- Single business.
+- Single branch.
+- Admin account.
+- Optional cashier/staff accounts.
+- Role-based permissions.
+
+Suggested roles:
+- Administrator.
+- Manager.
+- Cashier.
+- Inventory Manager.
+
+Control access to:
+- Sales.
+- Purchases.
+- Products.
+- Inventory.
+- Customers.
+- Suppliers.
+- Expenses.
+- Reports.
+- Settings.
+
+## 17. SIDEBAR NAVIGATION
+
+1. Dashboard
+2. POS Billing
+3. Sales
+4. Products
+5. Categories
+6. Inventory
+7. Purchases
+8. Suppliers
+9. Customers
+10. Udhaar / Khata
+11. Returns
+12. Expenses
+13. Payments
+14. Reports
+15. Users
+16. Settings
+
+## 18. TECHNICAL REQUIREMENTS
+
+- Laravel latest stable version compatible with dependencies.
+- PHP 8.2 or higher.
+- MySQL.
+- Livewire.
+- Tailwind CSS.
+- Laravel authentication.
+- Database migrations and seeders.
+- Secure file uploads.
+- Form validation.
+- Database transactions for financial operations.
+- Decimal database fields for money and quantities.
+- Role-based authorization.
+- Audit logs.
+- Pagination and filters.
+- Reusable components.
+- Proper database relationships.
+- Demo data.
+
+## 19. IMPORTANT DEVELOPMENT RULES
+
+- Build a fully functional application, not just a dashboard UI.
+- Every button, form, search, filter and action must work.
+- Optimize POS for speed.
+- Support barcode scanners.
+- Ensure stock is deducted only once per completed sale.
+- Maintain accurate customer and supplier balances.
+- Never permanently delete financial transactions.
+- Maintain stock movement history.
+- Prevent duplicate payment records.
+- Use confirmation dialogs for important actions.
+- Include README installation instructions.
+- Include Docker configuration where practical.
+- Provide demo admin credentials through seeders.
+- Ensure compatibility with standard Laravel VPS hosting.
+
+## FINAL OBJECTIVE
+
+Deliver a complete, compact and production-oriented Kirana Store Management Software for Indian businesses.
+
+The application should help a shop owner manage billing, inventory, purchases, suppliers, customers, udhaar, expenses and reports from one simple dashboard.
