@@ -1,4 +1,4 @@
-# 🇮🇳 🏪 WeBotApp Kirana Manager (`₹`)
+# 🇮🇳 🏪 thrumble.kirana (`₹`)
 
 ![Made in India](https://img.shields.io/badge/Made%20in-India%20%F0%9F%87%AE%F0%9F%87%B3-FF9933?style=flat-square)
 ![Currency INR](https://img.shields.io/badge/Currency-INR%20(%E2%82%B9)-138808?style=flat-square)
@@ -40,8 +40,8 @@ A lightweight, compact, production-oriented **Kirana Store Management & POS Bill
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/webotapp-academy/webotapp-grocery.git
-   cd webotapp-grocery
+   git clone https://github.com/attrixtech/kirana.git
+   cd kirana
    ```
 
 2. **Install Dependencies**:
@@ -88,6 +88,13 @@ php artisan test
 
 ---
 
+## 🙌 Credits
+
+- **Development**: [Attrix Technologies](https://www.attrixtech.com)
+- **Marketing**: [Infusionn](https://www.infusionn.in)
+
+---
+
 <p align="center">
-  🇮🇳 Built with ❤️ for Indian Kirana Stores & Local Retailers
+  🇮🇳 <strong>thrumble.kirana</strong> &bull; Built with ❤️ for Indian Kirana Stores & Local Retailers
 </p>

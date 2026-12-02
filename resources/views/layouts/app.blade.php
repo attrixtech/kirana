@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'Kirana Store Manager' }} - WeBotApp</title>
+    <title>{{ isset($title) ? $title . ' - thrumble.kirana' : 'thrumble.kirana' }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,9 +35,9 @@
             </div>
             <div class="overflow-hidden">
                 <h1 class="text-xs font-bold text-slate-900 truncate leading-tight">
-                    {{ \App\Models\Setting::get('shop_name', 'Kirana Manager') }}
+                    {{ \App\Models\Setting::get('shop_name', 'thrumble.kirana') }}
                 </h1>
-                <p class="text-[10px] text-emerald-600 font-medium tracking-wide uppercase">POS & Inventory</p>
+                <p class="text-[10px] text-emerald-600 font-medium tracking-wide">thrumble.kirana</p>
             </div>
         </div>
 
@@ -262,6 +262,16 @@
             {{ $slot ?? '' }}
             @yield('content')
         </main>
+
+        <!-- Compact App Footer -->
+        <footer class="px-6 py-2 bg-white border-t border-slate-200 text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2 shrink-0 no-print">
+            <span>&copy; {{ date('Y') }} <strong class="text-slate-600 font-semibold">thrumble.kirana</strong></span>
+            <span>
+                Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">Attrix Technologies</a>
+                &bull;
+                Marketing by <a href="https://www.infusionn.in" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">Infusionn</a>
+            </span>
+        </footer>
     </div>
 
     <!-- Keyboard Shortcut Listener -->

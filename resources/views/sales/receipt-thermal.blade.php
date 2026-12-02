@@ -38,7 +38,7 @@
 
     <!-- Header -->
     <div class="text-center">
-        <div class="font-bold" style="font-size: 14px;">{{ \App\Models\Setting::get('shop_name', 'Kirana Store') }}</div>
+        <div class="font-bold" style="font-size: 14px;">{{ \App\Models\Setting::get('shop_name', 'thrumble.kirana') }}</div>
         <div>{{ \App\Models\Setting::get('shop_address', 'Main Market') }}</div>
         <div>Mob: {{ \App\Models\Setting::get('shop_mobile', '9876543210') }}</div>
         @if(\App\Models\Setting::get('shop_gstin'))
@@ -139,7 +139,7 @@
     <!-- Footer -->
     <div class="text-center" style="font-size: 10px; margin-top: 6px;">
         <div>{{ \App\Models\Setting::get('invoice_footer', 'Thank you! Visit again.') }}</div>
-        <div style="margin-top: 4px;">Powered by WeBotApp Kirana Manager</div>
+        <div style="margin-top: 4px;">Powered by thrumble.kirana</div>
     </div>
 </body>
 </html>

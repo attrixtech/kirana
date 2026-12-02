@@ -19,7 +19,7 @@
         <!-- Shop Header -->
         <div class="flex items-start justify-between border-b border-slate-200 pb-3">
             <div>
-                <h1 class="text-lg font-bold text-slate-900">{{ \App\Models\Setting::get('shop_name', 'Kirana Store') }}</h1>
+                <h1 class="text-lg font-bold text-slate-900">{{ \App\Models\Setting::get('shop_name', 'thrumble.kirana') }}</h1>
                 <p class="text-xs text-slate-500">{{ \App\Models\Setting::get('shop_address') }}</p>
                 <p class="text-xs text-slate-500">Mob: {{ \App\Models\Setting::get('shop_mobile') }}</p>
             </div>
@@ -71,6 +71,7 @@
 
         <div class="border-t border-slate-200 pt-3 text-center text-xs text-slate-500">
             <p>Please clear the pending balance at your earliest convenience. Thank you!</p>
+            <p class="text-[10px] text-slate-400 mt-1">Powered by thrumble.kirana</p>
         </div>
     </div>
 </body>

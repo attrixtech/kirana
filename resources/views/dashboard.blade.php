@@ -9,7 +9,7 @@
                 Welcome back, {{ auth()->user()->name }}
             </h3>
             <p class="text-xs text-slate-500">
-                {{ \App\Models\Setting::get('shop_name', 'Kirana Manager') }} &bull; Today's Business Overview
+                {{ \App\Models\Setting::get('shop_name', 'thrumble.kirana') }} &bull; Today's Business Overview
             </p>
         </div>
         <div class="flex items-center gap-2">

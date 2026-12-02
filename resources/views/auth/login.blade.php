@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - WeBotApp Kirana Manager</title>
+    <title>Login - thrumble.kirana</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@
             <div class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-emerald-600 text-white font-bold text-2xl shadow-sm mb-2">
                 ₹
             </div>
-            <h1 class="text-xl font-bold tracking-tight text-slate-900">WeBotApp Kirana Manager</h1>
+            <h1 class="text-xl font-bold tracking-tight text-slate-900">thrumble.kirana</h1>
             <p class="text-xs text-slate-500 mt-1">Lightweight Kirana Store & POS Billing Software</p>
         </div>
 
@@ -96,8 +96,13 @@
             </div>
         </div>
 
-        <div class="text-center text-xs text-slate-400">
-            &copy; 2026 WeBotApp Kirana Manager &bull; Built for Indian Retailers
+        <div class="text-center text-xs text-slate-400 space-y-1">
+            <div>&copy; {{ date('Y') }} thrumble.kirana &bull; Built for Indian Retailers</div>
+            <div class="text-[11px]">
+                Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-emerald-600 font-medium transition-colors">Attrix Technologies</a>
+                &bull;
+                Marketing by <a href="https://www.infusionn.in" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-emerald-600 font-medium transition-colors">Infusionn</a>
+            </div>
         </div>
     </div>
 

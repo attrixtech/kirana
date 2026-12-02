@@ -21,7 +21,7 @@
         <!-- Header -->
         <div class="flex items-start justify-between border-b border-slate-300 pb-4">
             <div>
-                <h1 class="text-xl font-bold text-slate-900">{{ \App\Models\Setting::get('shop_name', 'Kirana Super Store') }}</h1>
+                <h1 class="text-xl font-bold text-slate-900">{{ \App\Models\Setting::get('shop_name', 'thrumble.kirana') }}</h1>
                 <p class="text-xs text-slate-500">{{ \App\Models\Setting::get('shop_address') }}</p>
                 <p class="text-xs text-slate-500">Mobile: {{ \App\Models\Setting::get('shop_mobile') }} | Email: {{ \App\Models\Setting::get('shop_email') }}</p>
                 @if(\App\Models\Setting::get('shop_gstin'))
@@ -128,6 +128,7 @@
         <!-- Footer -->
         <div class="mt-8 pt-4 border-t border-slate-200 text-center text-xs text-slate-500">
             <p>{{ \App\Models\Setting::get('invoice_footer', 'Thank you for your business!') }}</p>
+            <p class="text-[10px] text-slate-400 mt-1">Powered by thrumble.kirana</p>
         </div>
     </div>
 </body>
