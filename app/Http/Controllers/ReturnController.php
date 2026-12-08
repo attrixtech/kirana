@@ -191,7 +191,7 @@ class ReturnController extends Controller
             }
 
             DB::commit();
-            return redirect()->route('returns.index')->with('success', "Sale Return '{$returnNo}' processed successfully. Refund: ₹" . number_format($totalRefund, 2));
+            return redirect()->route('returns.index')->with('success', "Sale Return '{$returnNo}' processed successfully. Refund: " . \App\Models\Setting::currencySymbol() . number_format($totalRefund, 2));
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->with('error', 'Failed to process return: ' . $e->getMessage());

@@ -1,4 +1,4 @@
-# Project: thrumble.kirana
+# Project: Retail POS Suite
 
 Build a complete, lightweight Kirana Store Management and POS Billing Software using Laravel, MySQL, Livewire and Tailwind CSS.
 

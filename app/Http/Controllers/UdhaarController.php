@@ -43,11 +43,12 @@ class UdhaarController extends Controller
         $customer = Customer::findOrFail($id);
         $cleanPhone = preg_replace('/[^0-9]/', '', $customer->mobile);
         if (strlen($cleanPhone) === 10) {
-            $cleanPhone = '91' . $cleanPhone;
+            $cleanPhone = ltrim(\App\Support\CountryProfile::phoneCode(), '+') . $cleanPhone;
         }
 
-        $template = Setting::get('whatsapp_template', 'Dear {customer_name}, your outstanding udhaar balance at {shop_name} is ₹{balance}. Please pay via UPI or at the shop. Thank you!');
-        $shopName = Setting::get('shop_name', 'Kirana Store');
+        $currency = Setting::currencySymbol();
+        $template = Setting::get('whatsapp_template', "Dear {customer_name}, your outstanding balance at {shop_name} is {$currency}{balance}. Please pay at your convenience. Thank you!");
+        $shopName = Setting::get('shop_name', config('branding.name'));
 
         $message = str_replace(
             ['{customer_name}', '{shop_name}', '{balance}'],

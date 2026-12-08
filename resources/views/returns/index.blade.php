@@ -45,7 +45,7 @@
                                 <td class="px-3 py-2 text-slate-500 font-mono text-[11px]">{{ $sr->return_date->format('d/m/Y') }}</td>
                                 <td class="px-3 py-2 font-mono text-emerald-700">{{ $sr->sale ? $sr->sale->invoice_no : '-' }}</td>
                                 <td class="px-3 py-2 text-slate-800">{{ $sr->customer ? $sr->customer->name : 'Walk-in' }}</td>
-                                <td class="px-3 py-2 text-right font-mono font-bold text-slate-900">₹{{ number_format($sr->refund_amount, 2) }}</td>
+                                <td class="px-3 py-2 text-right font-mono font-bold text-slate-900">{{ $currency }}{{ number_format($sr->refund_amount, 2) }}</td>
                                 <td class="px-3 py-2 uppercase text-[10px] font-mono">{{ $sr->refund_method }}</td>
                             </tr>
                         @empty
@@ -82,7 +82,7 @@
                                 <td class="px-3 py-2 font-mono font-bold text-slate-900">{{ $pr->return_no }}</td>
                                 <td class="px-3 py-2 text-slate-500 font-mono text-[11px]">{{ $pr->return_date->format('d/m/Y') }}</td>
                                 <td class="px-3 py-2 text-slate-800">{{ $pr->supplier->name }}</td>
-                                <td class="px-3 py-2 text-right font-mono font-bold text-slate-900">₹{{ number_format($pr->total_amount, 2) }}</td>
+                                <td class="px-3 py-2 text-right font-mono font-bold text-slate-900">{{ $currency }}{{ number_format($pr->total_amount, 2) }}</td>
                                 <td class="px-3 py-2 text-[10px] font-mono">{{ str_replace('_', ' ', $pr->refund_method) }}</td>
                                 <td class="px-3 py-2 text-slate-500 text-[11px] truncate max-w-[120px]">{{ $pr->reason }}</td>
                             </tr>

@@ -13,7 +13,7 @@
                     <select name="supplier_id" required class="w-full px-2.5 py-1.5 border border-slate-300 rounded bg-white">
                         <option value="">-- Choose Supplier --</option>
                         @foreach($suppliers as $s)
-                            <option value="{{ $s->id }}">{{ $s->name }} (Bal: ₹{{ number_format($s->current_balance, 0) }})</option>
+                            <option value="{{ $s->id }}">{{ $s->name }} (Bal: {{ $currency }}{{ number_format($s->current_balance, 0) }})</option>
                         @endforeach
                     </select>
                 </div>
@@ -54,7 +54,7 @@
                         <tr>
                             <th class="px-2 py-2 font-semibold">Product *</th>
                             <th class="px-2 py-2 font-semibold w-24">Qty *</th>
-                            <th class="px-2 py-2 font-semibold w-28">Buy Rate ₹</th>
+                            <th class="px-2 py-2 font-semibold w-28">Buy Rate {{ $currency }}</th>
                             <th class="px-2 py-2 font-semibold w-20">GST %</th>
                             <th class="px-2 py-2 font-semibold w-28">Batch No</th>
                             <th class="px-2 py-2 font-semibold w-32">Expiry Date</th>
@@ -96,7 +96,7 @@
                                     <input type="date" :name="'items[' + index + '][expiry_date]'" x-model="row.expiry_date"
                                            class="w-full px-2 py-1 border border-slate-300 rounded text-xs font-mono">
                                 </td>
-                                <td class="px-2 py-1.5 text-right font-mono font-bold text-slate-900" x-text="'₹' + lineTotal(row).toFixed(2)">
+                                <td class="px-2 py-1.5 text-right font-mono font-bold text-slate-900" x-text="@js($currency) + lineTotal(row).toFixed(2)">
                                 </td>
                                 <td class="px-2 py-1.5 text-center">
                                     <button type="button" @click="removeRow(index)" class="text-slate-300 hover:text-red-600">&times;</button>
@@ -119,7 +119,7 @@
             <div class="space-y-2 text-xs">
                 <div class="flex justify-between text-slate-600">
                     <span>Subtotal:</span>
-                    <span class="font-mono font-semibold" x-text="'₹' + subtotal().toFixed(2)"></span>
+                    <span class="font-mono font-semibold" x-text="@js($currency) + subtotal().toFixed(2)"></span>
                 </div>
                 <div class="flex justify-between items-center text-slate-600">
                     <span>Freight / Transport Charges:</span>
@@ -133,10 +133,10 @@
                 </div>
                 <div class="flex justify-between text-sm font-bold text-slate-900 border-t border-slate-200 pt-1.5">
                     <span>Grand Total:</span>
-                    <span class="font-mono text-blue-800" x-text="'₹' + grandTotal().toFixed(2)"></span>
+                    <span class="font-mono text-blue-800" x-text="@js($currency) + grandTotal().toFixed(2)"></span>
                 </div>
                 <div class="flex justify-between items-center font-bold text-slate-800 border-t border-slate-100 pt-1.5">
-                    <span>Amount Paid Now ₹:</span>
+                    <span>Amount Paid Now {{ $currency }}:</span>
                     <input type="number" step="1" min="0" name="paid_amount" x-model.number="paid_amount" required
                            class="w-28 text-right px-2 py-1 border border-slate-300 rounded font-mono text-emerald-700 font-bold">
                 </div>

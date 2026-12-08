@@ -11,7 +11,7 @@
         <div class="flex items-center gap-3">
             <div class="px-4 py-2 bg-red-50 border border-red-200 rounded">
                 <span class="text-[10px] text-red-600 font-bold uppercase block">Total Outstanding Udhaar</span>
-                <span class="text-lg font-extrabold font-mono text-red-700">₹{{ number_format($totalUdhaar, 2) }}</span>
+                <span class="text-lg font-extrabold font-mono text-red-700">{{ $currency }}{{ number_format($totalUdhaar, 2) }}</span>
             </div>
             <div class="px-4 py-2 bg-slate-50 border border-slate-200 rounded">
                 <span class="text-[10px] text-slate-500 font-bold uppercase block">Customers with Due</span>
@@ -39,7 +39,7 @@
                         <th class="px-3 py-2.5 font-semibold">Customer</th>
                         <th class="px-3 py-2.5 font-semibold font-mono">Mobile</th>
                         <th class="px-3 py-2.5 font-semibold">Type</th>
-                        <th class="px-3 py-2.5 font-semibold text-right font-mono">Outstanding Balance ₹</th>
+                        <th class="px-3 py-2.5 font-semibold text-right font-mono">Outstanding Balance {{ $currency }}</th>
                         <th class="px-3 py-2.5 font-semibold text-right">Actions</th>
                     </tr>
                 </thead>
@@ -61,7 +61,7 @@
                                 </span>
                             </td>
                             <td class="px-3 py-2 text-right font-mono font-bold text-red-600 text-sm">
-                                ₹{{ number_format($c->current_balance, 2) }}
+                                {{ $currency }}{{ number_format($c->current_balance, 2) }}
                             </td>
                             <td class="px-3 py-2 text-right space-x-1.5">
                                 <a href="{{ route('customers.show', $c->id) }}" class="px-2 py-1 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded font-medium">

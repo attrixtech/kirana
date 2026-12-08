@@ -1,3 +1,8 @@
+@php
+    $currency = \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol());
+    $taxLabel = \App\Support\CountryProfile::taxLabel();
+    $taxIdLabel = \App\Support\CountryProfile::taxIdLabel();
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,11 +43,11 @@
 
     <!-- Header -->
     <div class="text-center">
-        <div class="font-bold" style="font-size: 14px;">{{ \App\Models\Setting::get('shop_name', 'thrumble.kirana') }}</div>
-        <div>{{ \App\Models\Setting::get('shop_address', 'Main Market') }}</div>
-        <div>Mob: {{ \App\Models\Setting::get('shop_mobile', '9876543210') }}</div>
-        @if(\App\Models\Setting::get('shop_gstin'))
-            <div>GSTIN: {{ \App\Models\Setting::get('shop_gstin') }}</div>
+        <div class="font-bold" style="font-size: 14px;">{{ \App\Models\Setting::get('shop_name', config('branding.name')) }}</div>
+        <div>{{ \App\Models\Setting::get('shop_address', \App\Support\CountryProfile::fullAddress()) }}</div>
+        <div>Mob: {{ \App\Models\Setting::get('shop_mobile', \App\Support\CountryProfile::phone()) }}</div>
+        @if(\App\Models\Setting::get('shop_gstin', \App\Support\CountryProfile::taxId()))
+            <div>{{ $taxIdLabel }}: {{ \App\Models\Setting::get('shop_gstin', \App\Support\CountryProfile::taxId()) }}</div>
         @endif
     </div>
 
@@ -92,43 +97,43 @@
     <table>
         <tr>
             <td class="text-left">Subtotal:</td>
-            <td class="text-right font-bold">₹{{ number_format($sale->subtotal, 2) }}</td>
+            <td class="text-right font-bold">{{ $currency }}{{ number_format($sale->subtotal, 2) }}</td>
         </tr>
         @if($sale->discount_amount > 0)
             <tr>
                 <td class="text-left">Discount:</td>
-                <td class="text-right">-₹{{ number_format($sale->discount_amount, 2) }}</td>
+                <td class="text-right">-{{ $currency }}{{ number_format($sale->discount_amount, 2) }}</td>
             </tr>
         @endif
         @if($sale->tax_amount > 0)
             <tr>
-                <td class="text-left">GST Amount:</td>
-                <td class="text-right">₹{{ number_format($sale->tax_amount, 2) }}</td>
+                <td class="text-left">{{ $taxLabel }} Amount:</td>
+                <td class="text-right">{{ $currency }}{{ number_format($sale->tax_amount, 2) }}</td>
             </tr>
         @endif
         @if($sale->additional_charges > 0)
             <tr>
                 <td class="text-left">Extra / Delivery:</td>
-                <td class="text-right">₹{{ number_format($sale->additional_charges, 2) }}</td>
+                <td class="text-right">{{ $currency }}{{ number_format($sale->additional_charges, 2) }}</td>
             </tr>
         @endif
         <tr style="font-size: 13px;">
             <td class="text-left font-bold">GRAND TOTAL:</td>
-            <td class="text-right font-bold">₹{{ number_format($sale->grand_total, 2) }}</td>
+            <td class="text-right font-bold">{{ $currency }}{{ number_format($sale->grand_total, 2) }}</td>
         </tr>
         <tr>
             <td class="text-left">Paid ({{ strtoupper($sale->payment_method) }}):</td>
-            <td class="text-right">₹{{ number_format($sale->paid_amount, 2) }}</td>
+            <td class="text-right">{{ $currency }}{{ number_format($sale->paid_amount, 2) }}</td>
         </tr>
         @if($sale->due_amount > 0)
             <tr style="color: #dc2626;">
                 <td class="text-left font-bold">Due / Udhaar:</td>
-                <td class="text-right font-bold">₹{{ number_format($sale->due_amount, 2) }}</td>
+                <td class="text-right font-bold">{{ $currency }}{{ number_format($sale->due_amount, 2) }}</td>
             </tr>
             @if($sale->customer)
                 <tr>
                     <td class="text-left">Total Khata Balance:</td>
-                    <td class="text-right font-bold">₹{{ number_format($sale->customer->current_balance, 2) }}</td>
+                    <td class="text-right font-bold">{{ $currency }}{{ number_format($sale->customer->current_balance, 2) }}</td>
                 </tr>
             @endif
         @endif
@@ -139,7 +144,9 @@
     <!-- Footer -->
     <div class="text-center" style="font-size: 10px; margin-top: 6px;">
         <div>{{ \App\Models\Setting::get('invoice_footer', 'Thank you! Visit again.') }}</div>
-        <div style="margin-top: 4px;">Powered by thrumble.kirana</div>
+        @if(filled(config('branding.powered_by')))
+            <div style="margin-top: 4px;">{{ config('branding.powered_by') }}</div>
+        @endif
     </div>
 </body>
 </html>

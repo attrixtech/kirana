@@ -5,7 +5,7 @@
     <div class="bg-white p-5 rounded border border-slate-200 shadow-sm text-xs">
         <div class="border-b border-slate-100 pb-3 mb-4">
             <h3 class="text-sm font-bold text-slate-900 uppercase">Kirana Store Configuration</h3>
-            <p class="text-xs text-slate-500">Configure receipt headers, shop name, GSTIN, default receipt printer format, and invoice terms</p>
+            <p class="text-xs text-slate-500">Configure receipt headers, shop name, {{ $taxIdLabel }}, default receipt printer format, and invoice terms</p>
         </div>
 
         <form action="{{ route('settings.update') }}" method="POST" class="space-y-4">
@@ -24,7 +24,7 @@
                 </div>
 
                 <div>
-                    <label class="block font-medium text-slate-700 mb-1">GSTIN (GST Number)</label>
+                    <label class="block font-medium text-slate-700 mb-1">{{ $taxIdLabel }} ({{ $taxLabel }} Number)</label>
                     <input type="text" name="shop_gstin" value="{{ $settings['shop_gstin'] }}" placeholder="e.g. 29ABCDE1234F1Z5"
                            class="w-full px-2.5 py-1.5 border border-slate-300 rounded font-mono">
                 </div>

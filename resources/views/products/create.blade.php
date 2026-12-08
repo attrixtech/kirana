@@ -86,19 +86,19 @@
             </div>
 
             <div>
-                <label class="block font-medium text-slate-700 mb-1">Purchase Cost Price (₹) *</label>
+                <label class="block font-medium text-slate-700 mb-1">Purchase Cost Price ({{ $currency }}) *</label>
                 <input type="number" step="0.5" min="0" name="purchase_price" value="{{ old('purchase_price', 0) }}" required
                        class="w-full px-2.5 py-1.5 border border-slate-300 rounded font-mono">
             </div>
 
             <div>
-                <label class="block font-medium text-slate-700 mb-1">Selling Price (₹) *</label>
+                <label class="block font-medium text-slate-700 mb-1">Selling Price ({{ $currency }}) *</label>
                 <input type="number" step="0.5" min="0" name="selling_price" value="{{ old('selling_price', 0) }}" required
                        class="w-full px-2.5 py-1.5 border border-slate-300 rounded font-mono font-bold text-emerald-700">
             </div>
 
             <div>
-                <label class="block font-medium text-slate-700 mb-1">MRP Printed on Pack (₹) *</label>
+                <label class="block font-medium text-slate-700 mb-1">MRP Printed on Pack ({{ $currency }}) *</label>
                 <input type="number" step="0.5" min="0" name="mrp" value="{{ old('mrp', 0) }}" required
                        class="w-full px-2.5 py-1.5 border border-slate-300 rounded font-mono">
             </div>

@@ -7,7 +7,7 @@
         <div class="flex items-center gap-4">
             <div>
                 <span class="text-xs text-slate-500 font-medium">Total Customer Udhaar:</span>
-                <span class="text-base font-bold font-mono text-red-600 ml-1">₹{{ number_format($totalUdhaar, 2) }}</span>
+                <span class="text-base font-bold font-mono text-red-600 ml-1">{{ $currency }}{{ number_format($totalUdhaar, 2) }}</span>
             </div>
             <div class="h-4 w-px bg-slate-200"></div>
             <div>
@@ -84,7 +84,7 @@
                             </td>
                             <td class="px-3 py-2.5 text-slate-500 truncate max-w-xs">{{ $c->address ?: '-' }}</td>
                             <td class="px-3 py-2.5 text-right font-mono font-bold {{ $c->current_balance > 0 ? 'text-red-600' : 'text-slate-700' }}">
-                                ₹{{ number_format($c->current_balance, 2) }}
+                                {{ $currency }}{{ number_format($c->current_balance, 2) }}
                             </td>
                             <td class="px-3 py-2.5 text-center">
                                 @if($c->current_balance > 0 && $c->mobile && $c->mobile !== '0000000000')
@@ -160,7 +160,7 @@
                 </div>
 
                 <div>
-                    <label class="block font-medium text-slate-700 mb-1">Opening Udhaar Balance (if any) ₹</label>
+                    <label class="block font-medium text-slate-700 mb-1">Opening Udhaar Balance (if any) {{ $currency }}</label>
                     <input type="number" step="1" min="0" name="opening_balance" value="0"
                            class="w-full px-2.5 py-1.5 border border-slate-300 rounded font-mono text-red-600 font-bold">
                 </div>

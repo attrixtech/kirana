@@ -67,7 +67,7 @@
             @if($sale->customer && $sale->customer->current_balance > 0)
                 <div class="text-right">
                     <span class="text-[10px] text-slate-400 uppercase font-bold">Khata Balance</span>
-                    <p class="font-mono font-bold text-red-600 text-sm">₹{{ number_format($sale->customer->current_balance, 2) }}</p>
+                    <p class="font-mono font-bold text-red-600 text-sm">{{ $currency }}{{ number_format($sale->customer->current_balance, 2) }}</p>
                 </div>
             @endif
         </div>
@@ -98,9 +98,9 @@
                             </td>
                             <td class="px-3 py-2 text-center text-slate-500">{{ $item->unit }}</td>
                             <td class="px-3 py-2 text-center font-mono font-bold">{{ (float)$item->quantity }}</td>
-                            <td class="px-3 py-2 text-right font-mono">₹{{ number_format($item->unit_price, 2) }}</td>
+                            <td class="px-3 py-2 text-right font-mono">{{ $currency }}{{ number_format($item->unit_price, 2) }}</td>
                             <td class="px-3 py-2 text-right font-mono text-slate-500">{{ (float)$item->tax_rate }}%</td>
-                            <td class="px-3 py-2 text-right font-mono font-bold text-slate-900">₹{{ number_format($item->total_price, 2) }}</td>
+                            <td class="px-3 py-2 text-right font-mono font-bold text-slate-900">{{ $currency }}{{ number_format($item->total_price, 2) }}</td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -112,38 +112,38 @@
             <div class="w-72 space-y-1.5 text-xs">
                 <div class="flex justify-between text-slate-600">
                     <span>Items Subtotal:</span>
-                    <span class="font-mono font-semibold">₹{{ number_format($sale->subtotal, 2) }}</span>
+                    <span class="font-mono font-semibold">{{ $currency }}{{ number_format($sale->subtotal, 2) }}</span>
                 </div>
                 @if($sale->discount_amount > 0)
                 <div class="flex justify-between text-emerald-700">
                     <span>Discount:</span>
-                    <span class="font-mono">-₹{{ number_format($sale->discount_amount, 2) }}</span>
+                    <span class="font-mono">-{{ $currency }}{{ number_format($sale->discount_amount, 2) }}</span>
                 </div>
                 @endif
                 @if($sale->tax_amount > 0)
                 <div class="flex justify-between text-slate-600">
                     <span>GST Tax:</span>
-                    <span class="font-mono">₹{{ number_format($sale->tax_amount, 2) }}</span>
+                    <span class="font-mono">{{ $currency }}{{ number_format($sale->tax_amount, 2) }}</span>
                 </div>
                 @endif
                 @if($sale->additional_charges > 0)
                 <div class="flex justify-between text-slate-600">
                     <span>Additional Charges:</span>
-                    <span class="font-mono">₹{{ number_format($sale->additional_charges, 2) }}</span>
+                    <span class="font-mono">{{ $currency }}{{ number_format($sale->additional_charges, 2) }}</span>
                 </div>
                 @endif
                 <div class="flex justify-between text-base font-bold text-slate-900 border-t border-slate-200 pt-2">
                     <span>Grand Total:</span>
-                    <span class="font-mono text-emerald-800">₹{{ number_format($sale->grand_total, 2) }}</span>
+                    <span class="font-mono text-emerald-800">{{ $currency }}{{ number_format($sale->grand_total, 2) }}</span>
                 </div>
                 <div class="flex justify-between text-slate-700">
                     <span>Amount Paid:</span>
-                    <span class="font-mono font-bold">₹{{ number_format($sale->paid_amount, 2) }}</span>
+                    <span class="font-mono font-bold">{{ $currency }}{{ number_format($sale->paid_amount, 2) }}</span>
                 </div>
                 @if($sale->due_amount > 0)
                 <div class="flex justify-between font-bold text-red-600 border-t border-slate-200 pt-1">
                     <span>Due Amount (Udhaar):</span>
-                    <span class="font-mono">₹{{ number_format($sale->due_amount, 2) }}</span>
+                    <span class="font-mono">{{ $currency }}{{ number_format($sale->due_amount, 2) }}</span>
                 </div>
                 @endif
             </div>

@@ -1,9 +1,12 @@
+@php
+    $currency = \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol());
+@endphp
 <!DOCTYPE html>
 <html lang="en" class="h-full bg-slate-100">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ isset($title) ? $title . ' - thrumble.kirana' : 'thrumble.kirana' }}</title>
+    <title>{{ isset($title) ? $title . ' - ' . config('branding.name') : config('branding.name') }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,14 +33,18 @@
     <aside class="w-56 bg-white border-r border-slate-200 flex flex-col shrink-0 select-none z-20">
         <!-- Logo & Store Name -->
         <div class="h-14 flex items-center gap-2.5 px-4 border-b border-slate-200 bg-white">
-            <div class="w-8 h-8 rounded bg-emerald-600 flex items-center justify-center text-white font-bold text-base shadow-sm shrink-0">
-                ₹
-            </div>
+            @if(filled(config('branding.logo')))
+                <img src="{{ asset(config('branding.logo')) }}" alt="{{ config('branding.name') }}" class="w-8 h-8 rounded object-contain shrink-0">
+            @else
+                <div class="w-8 h-8 rounded bg-emerald-600 flex items-center justify-center text-white font-bold text-base shadow-sm shrink-0">
+                    {{ trim($currency) }}
+                </div>
+            @endif
             <div class="overflow-hidden">
                 <h1 class="text-xs font-bold text-slate-900 truncate leading-tight">
-                    {{ \App\Models\Setting::get('shop_name', 'thrumble.kirana') }}
+                    {{ \App\Models\Setting::get('shop_name', config('branding.name')) }}
                 </h1>
-                <p class="text-[10px] text-emerald-600 font-medium tracking-wide">thrumble.kirana</p>
+                <p class="text-[10px] text-emerald-600 font-medium tracking-wide">{{ config('branding.name') }}</p>
             </div>
         </div>
 
@@ -128,7 +135,7 @@
                     $totalUdhaar = \App\Models\Customer::where('current_balance', '>', 0)->sum('current_balance');
                 @endphp
                 @if($totalUdhaar > 0)
-                    <span class="bg-red-100 text-red-700 text-[10px] px-1.5 py-0.2 rounded font-semibold font-mono">₹{{ number_format($totalUdhaar, 0) }}</span>
+                    <span class="bg-red-100 text-red-700 text-[10px] px-1.5 py-0.2 rounded font-semibold font-mono">{{ $currency }}{{ number_format($totalUdhaar, 0) }}</span>
                 @endif
             </a>
 
@@ -265,12 +272,28 @@
 
         <!-- Compact App Footer -->
         <footer class="px-6 py-2 bg-white border-t border-slate-200 text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2 shrink-0 no-print">
-            <span>&copy; {{ date('Y') }} <strong class="text-slate-600 font-semibold">thrumble.kirana</strong></span>
-            <span>
-                Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">Attrix Technologies</a>
-                &bull;
-                Marketing by <a href="https://www.infusionn.in" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">Infusionn</a>
-            </span>
+            <span>{{ config('branding.footer.copyright') ?: ('© ' . date('Y') . ' ' . config('branding.name')) }}</span>
+            @if(config('branding.footer.show_credits') && (filled(config('branding.footer.credit_text')) || filled(config('branding.footer.secondary_credit_text'))))
+                <span>
+                    @if(filled(config('branding.footer.credit_text')))
+                        @if(filled(config('branding.footer.credit_url')))
+                            <a href="{{ config('branding.footer.credit_url') }}" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">{{ config('branding.footer.credit_text') }}</a>
+                        @else
+                            <span class="text-slate-600 font-medium">{{ config('branding.footer.credit_text') }}</span>
+                        @endif
+                    @endif
+                    @if(filled(config('branding.footer.credit_text')) && filled(config('branding.footer.secondary_credit_text')))
+                        &bull;
+                    @endif
+                    @if(filled(config('branding.footer.secondary_credit_text')))
+                        @if(filled(config('branding.footer.secondary_credit_url')))
+                            <a href="{{ config('branding.footer.secondary_credit_url') }}" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">{{ config('branding.footer.secondary_credit_text') }}</a>
+                        @else
+                            <span class="text-slate-600 font-medium">{{ config('branding.footer.secondary_credit_text') }}</span>
+                        @endif
+                    @endif
+                </span>
+            @endif
         </footer>
     </div>
 

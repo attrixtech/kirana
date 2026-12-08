@@ -42,7 +42,7 @@
                                 <tr>
                                     <th class="px-3 py-2 font-semibold">Item</th>
                                     <th class="px-3 py-2 font-semibold text-center w-24">Billed Qty</th>
-                                    <th class="px-3 py-2 font-semibold text-right w-24">Price ₹</th>
+                                    <th class="px-3 py-2 font-semibold text-right w-24">Price {{ $currency }}</th>
                                     <th class="px-3 py-2 font-semibold text-center w-28">Return Qty</th>
                                     <th class="px-3 py-2 font-semibold w-32">Condition</th>
                                 </tr>
@@ -55,7 +55,7 @@
                                             <input type="hidden" name="items[{{ $idx }}][sale_item_id]" value="{{ $it->id }}">
                                         </td>
                                         <td class="px-3 py-2 text-center font-mono">{{ (float)$it->quantity }} {{ $it->unit }}</td>
-                                        <td class="px-3 py-2 text-right font-mono">₹{{ number_format($it->unit_price, 2) }}</td>
+                                        <td class="px-3 py-2 text-right font-mono">{{ $currency }}{{ number_format($it->unit_price, 2) }}</td>
                                         <td class="px-3 py-2 text-center">
                                             <input type="number" step="0.05" min="0" max="{{ (float)$it->quantity }}"
                                                    name="items[{{ $idx }}][quantity]" value="0"

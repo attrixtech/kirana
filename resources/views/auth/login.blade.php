@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - thrumble.kirana</title>
+    <title>Login - {{ config('branding.name') }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,11 +16,15 @@
     <div class="max-w-md w-full space-y-6">
         <!-- Brand Header -->
         <div class="text-center">
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-emerald-600 text-white font-bold text-2xl shadow-sm mb-2">
-                ₹
-            </div>
-            <h1 class="text-xl font-bold tracking-tight text-slate-900">thrumble.kirana</h1>
-            <p class="text-xs text-slate-500 mt-1">Lightweight Kirana Store & POS Billing Software</p>
+            @if(filled(config('branding.logo')))
+                <img src="{{ asset(config('branding.logo')) }}" alt="{{ config('branding.name') }}" class="w-12 h-12 rounded-lg object-contain mx-auto mb-2">
+            @else
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-emerald-600 text-white font-bold text-2xl shadow-sm mb-2">
+                    {{ trim(\App\Support\CountryProfile::currencySymbol()) }}
+                </div>
+            @endif
+            <h1 class="text-xl font-bold tracking-tight text-slate-900">{{ config('branding.name') }}</h1>
+            <p class="text-xs text-slate-500 mt-1">{{ config('branding.tagline') }}</p>
         </div>
 
         <!-- Login Card -->
@@ -46,7 +50,7 @@
                 @csrf
                 <div>
                     <label for="email" class="block text-xs font-medium text-slate-700 mb-1">Email Address</label>
-                    <input type="email" name="email" id="email" required value="{{ old('email', 'admin@kirana.com') }}"
+                    <input type="email" name="email" id="email" required value="{{ old('email', \App\Support\CountryProfile::demoEmail('admin')) }}"
                            class="w-full px-3 py-2 border border-slate-300 rounded text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 bg-white">
                 </div>
 
@@ -77,17 +81,17 @@
                     Quick Demo Logins (Click to autofill)
                 </div>
                 <div class="grid grid-cols-3 gap-2">
-                    <button type="button" onclick="setLogin('admin@kirana.com', 'password')"
+                    <button type="button" onclick="setLogin('{{ \App\Support\CountryProfile::demoEmail('admin') }}', 'password')"
                             class="px-2 py-1.5 text-center border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 rounded transition-all text-xs text-slate-700 font-medium">
                         Admin
                         <span class="block text-[10px] text-slate-400">Full Access</span>
                     </button>
-                    <button type="button" onclick="setLogin('cashier@kirana.com', 'password')"
+                    <button type="button" onclick="setLogin('{{ \App\Support\CountryProfile::demoEmail('cashier') }}', 'password')"
                             class="px-2 py-1.5 text-center border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 rounded transition-all text-xs text-slate-700 font-medium">
                         Cashier
                         <span class="block text-[10px] text-slate-400">POS & Sales</span>
                     </button>
-                    <button type="button" onclick="setLogin('manager@kirana.com', 'password')"
+                    <button type="button" onclick="setLogin('{{ \App\Support\CountryProfile::demoEmail('manager') }}', 'password')"
                             class="px-2 py-1.5 text-center border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 rounded transition-all text-xs text-slate-700 font-medium">
                         Manager
                         <span class="block text-[10px] text-slate-400">Store Ops</span>
@@ -97,12 +101,28 @@
         </div>
 
         <div class="text-center text-xs text-slate-400 space-y-1">
-            <div>&copy; {{ date('Y') }} thrumble.kirana &bull; Built for Indian Retailers</div>
-            <div class="text-[11px]">
-                Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-emerald-600 font-medium transition-colors">Attrix Technologies</a>
-                &bull;
-                Marketing by <a href="https://www.infusionn.in" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-emerald-600 font-medium transition-colors">Infusionn</a>
-            </div>
+            <div>{{ config('branding.footer.copyright') ?: ('© ' . date('Y') . ' ' . config('branding.name')) }}</div>
+            @if(config('branding.footer.show_credits') && (filled(config('branding.footer.credit_text')) || filled(config('branding.footer.secondary_credit_text'))))
+                <div class="text-[11px]">
+                    @if(filled(config('branding.footer.credit_text')))
+                        @if(filled(config('branding.footer.credit_url')))
+                            <a href="{{ config('branding.footer.credit_url') }}" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-emerald-600 font-medium transition-colors">{{ config('branding.footer.credit_text') }}</a>
+                        @else
+                            <span class="text-slate-500 font-medium">{{ config('branding.footer.credit_text') }}</span>
+                        @endif
+                    @endif
+                    @if(filled(config('branding.footer.credit_text')) && filled(config('branding.footer.secondary_credit_text')))
+                        &bull;
+                    @endif
+                    @if(filled(config('branding.footer.secondary_credit_text')))
+                        @if(filled(config('branding.footer.secondary_credit_url')))
+                            <a href="{{ config('branding.footer.secondary_credit_url') }}" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-emerald-600 font-medium transition-colors">{{ config('branding.footer.secondary_credit_text') }}</a>
+                        @else
+                            <span class="text-slate-500 font-medium">{{ config('branding.footer.secondary_credit_text') }}</span>
+                        @endif
+                    @endif
+                </div>
+            @endif
         </div>
     </div>
 

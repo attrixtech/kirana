@@ -7,12 +7,12 @@
         <div class="flex items-center gap-4">
             <div>
                 <span class="text-xs text-slate-500 font-medium">Total Inward:</span>
-                <span class="text-base font-bold font-mono text-slate-900 ml-1">₹{{ number_format($totalPurchasesAmount, 2) }}</span>
+                <span class="text-base font-bold font-mono text-slate-900 ml-1">{{ $currency }}{{ number_format($totalPurchasesAmount, 2) }}</span>
             </div>
             <div class="h-4 w-px bg-slate-200"></div>
             <div>
                 <span class="text-xs text-slate-500 font-medium">Payable to Suppliers:</span>
-                <span class="text-base font-bold font-mono text-amber-700 ml-1">₹{{ number_format($totalPurchasesDue, 2) }}</span>
+                <span class="text-base font-bold font-mono text-amber-700 ml-1">{{ $currency }}{{ number_format($totalPurchasesDue, 2) }}</span>
             </div>
         </div>
 
@@ -63,13 +63,13 @@
                                 {{ $purch->items->count() }}
                             </td>
                             <td class="px-3 py-2 text-right font-mono font-bold text-slate-900">
-                                ₹{{ number_format($purch->grand_total, 2) }}
+                                {{ $currency }}{{ number_format($purch->grand_total, 2) }}
                             </td>
                             <td class="px-3 py-2 text-right font-mono text-emerald-700">
-                                ₹{{ number_format($purch->paid_amount, 2) }}
+                                {{ $currency }}{{ number_format($purch->paid_amount, 2) }}
                             </td>
                             <td class="px-3 py-2 text-right font-mono {{ $purch->due_amount > 0 ? 'text-amber-700 font-bold' : 'text-slate-400' }}">
-                                ₹{{ number_format($purch->due_amount, 2) }}
+                                {{ $currency }}{{ number_format($purch->due_amount, 2) }}
                             </td>
                             <td class="px-3 py-2 text-center">
                                 <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold capitalize {{ $purch->payment_status === 'paid' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700' }}">

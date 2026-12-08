@@ -1,3 +1,8 @@
+@php
+    $currency = \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol());
+    $taxLabel = \App\Support\CountryProfile::taxLabel();
+    $taxIdLabel = \App\Support\CountryProfile::taxIdLabel();
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,11 +26,11 @@
         <!-- Header -->
         <div class="flex items-start justify-between border-b border-slate-300 pb-4">
             <div>
-                <h1 class="text-xl font-bold text-slate-900">{{ \App\Models\Setting::get('shop_name', 'thrumble.kirana') }}</h1>
-                <p class="text-xs text-slate-500">{{ \App\Models\Setting::get('shop_address') }}</p>
-                <p class="text-xs text-slate-500">Mobile: {{ \App\Models\Setting::get('shop_mobile') }} | Email: {{ \App\Models\Setting::get('shop_email') }}</p>
-                @if(\App\Models\Setting::get('shop_gstin'))
-                    <p class="text-xs font-bold text-slate-700">GSTIN: {{ \App\Models\Setting::get('shop_gstin') }}</p>
+                <h1 class="text-xl font-bold text-slate-900">{{ \App\Models\Setting::get('shop_name', config('branding.name')) }}</h1>
+                <p class="text-xs text-slate-500">{{ \App\Models\Setting::get('shop_address', \App\Support\CountryProfile::fullAddress()) }}</p>
+                <p class="text-xs text-slate-500">Mobile: {{ \App\Models\Setting::get('shop_mobile', \App\Support\CountryProfile::phone()) }} | Email: {{ \App\Models\Setting::get('shop_email', \App\Support\CountryProfile::brandEmail('billing')) }}</p>
+                @if(\App\Models\Setting::get('shop_gstin', \App\Support\CountryProfile::taxId()))
+                    <p class="text-xs font-bold text-slate-700">{{ $taxIdLabel }}: {{ \App\Models\Setting::get('shop_gstin', \App\Support\CountryProfile::taxId()) }}</p>
                 @endif
             </div>
             <div class="text-right">
@@ -64,7 +69,7 @@
                     <th class="py-2 px-2 font-semibold font-mono">Barcode</th>
                     <th class="py-2 px-2 font-semibold text-center">Qty</th>
                     <th class="py-2 px-2 font-semibold text-right">Rate</th>
-                    <th class="py-2 px-2 font-semibold text-right">GST</th>
+                    <th class="py-2 px-2 font-semibold text-right">{{ $taxLabel }}</th>
                     <th class="py-2 px-2 font-semibold text-right">Total</th>
                 </tr>
             </thead>
@@ -75,9 +80,9 @@
                         <td class="py-2 px-2 font-medium text-slate-900">{{ $item->product_name }}</td>
                         <td class="py-2 px-2 font-mono text-slate-500 text-[11px]">{{ $item->barcode ?: '-' }}</td>
                         <td class="py-2 px-2 text-center font-mono">{{ (float)$item->quantity }} {{ $item->unit }}</td>
-                        <td class="py-2 px-2 text-right font-mono">₹{{ number_format($item->unit_price, 2) }}</td>
+                        <td class="py-2 px-2 text-right font-mono">{{ $currency }}{{ number_format($item->unit_price, 2) }}</td>
                         <td class="py-2 px-2 text-right font-mono text-slate-500">{{ (float)$item->tax_rate }}%</td>
-                        <td class="py-2 px-2 text-right font-mono font-bold text-slate-900">₹{{ number_format($item->total_price, 2) }}</td>
+                        <td class="py-2 px-2 text-right font-mono font-bold text-slate-900">{{ $currency }}{{ number_format($item->total_price, 2) }}</td>
                     </tr>
                 @endforeach
             </tbody>
@@ -88,38 +93,38 @@
             <div class="w-64 space-y-1.5 text-xs">
                 <div class="flex justify-between text-slate-600">
                     <span>Subtotal:</span>
-                    <span class="font-mono font-semibold">₹{{ number_format($sale->subtotal, 2) }}</span>
+                    <span class="font-mono font-semibold">{{ $currency }}{{ number_format($sale->subtotal, 2) }}</span>
                 </div>
                 @if($sale->discount_amount > 0)
                 <div class="flex justify-between text-emerald-700">
                     <span>Discount:</span>
-                    <span class="font-mono">-₹{{ number_format($sale->discount_amount, 2) }}</span>
+                    <span class="font-mono">-{{ $currency }}{{ number_format($sale->discount_amount, 2) }}</span>
                 </div>
                 @endif
                 @if($sale->tax_amount > 0)
                 <div class="flex justify-between text-slate-600">
-                    <span>Tax (GST):</span>
-                    <span class="font-mono">₹{{ number_format($sale->tax_amount, 2) }}</span>
+                    <span>Tax ({{ $taxLabel }}):</span>
+                    <span class="font-mono">{{ $currency }}{{ number_format($sale->tax_amount, 2) }}</span>
                 </div>
                 @endif
                 @if($sale->additional_charges > 0)
                 <div class="flex justify-between text-slate-600">
                     <span>Charges:</span>
-                    <span class="font-mono">₹{{ number_format($sale->additional_charges, 2) }}</span>
+                    <span class="font-mono">{{ $currency }}{{ number_format($sale->additional_charges, 2) }}</span>
                 </div>
                 @endif
                 <div class="flex justify-between text-sm font-bold text-slate-900 border-t border-slate-300 pt-1.5">
                     <span>Grand Total:</span>
-                    <span class="font-mono text-emerald-800">₹{{ number_format($sale->grand_total, 2) }}</span>
+                    <span class="font-mono text-emerald-800">{{ $currency }}{{ number_format($sale->grand_total, 2) }}</span>
                 </div>
                 <div class="flex justify-between text-slate-700">
                     <span>Amount Paid:</span>
-                    <span class="font-mono">₹{{ number_format($sale->paid_amount, 2) }}</span>
+                    <span class="font-mono">{{ $currency }}{{ number_format($sale->paid_amount, 2) }}</span>
                 </div>
                 @if($sale->due_amount > 0)
                 <div class="flex justify-between font-bold text-red-600 border-t border-slate-200 pt-1">
                     <span>Balance Due (Udhaar):</span>
-                    <span class="font-mono">₹{{ number_format($sale->due_amount, 2) }}</span>
+                    <span class="font-mono">{{ $currency }}{{ number_format($sale->due_amount, 2) }}</span>
                 </div>
                 @endif
             </div>
@@ -128,7 +133,9 @@
         <!-- Footer -->
         <div class="mt-8 pt-4 border-t border-slate-200 text-center text-xs text-slate-500">
             <p>{{ \App\Models\Setting::get('invoice_footer', 'Thank you for your business!') }}</p>
-            <p class="text-[10px] text-slate-400 mt-1">Powered by thrumble.kirana</p>
+            @if(filled(config('branding.powered_by')))
+                <p class="text-[10px] text-slate-400 mt-1">{{ config('branding.powered_by') }}</p>
+            @endif
         </div>
     </div>
 </body>

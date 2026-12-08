@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'thrumble.kirana'),
+    'name' => env('APP_NAME', 'Retail POS Suite'),
 
     /*
     |--------------------------------------------------------------------------

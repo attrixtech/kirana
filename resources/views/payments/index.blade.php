@@ -6,22 +6,22 @@
     <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
         <div class="bg-white p-3.5 rounded border border-slate-200 shadow-sm">
             <span class="text-slate-500 text-xs font-medium">Today's Cash Collected</span>
-            <div class="text-lg font-bold font-mono text-emerald-800 mt-1">₹{{ number_format($todayCashIn, 2) }}</div>
+            <div class="text-lg font-bold font-mono text-emerald-800 mt-1">{{ $currency }}{{ number_format($todayCashIn, 2) }}</div>
             <span class="text-[10px] text-slate-400">Cash drawer in-flow</span>
         </div>
         <div class="bg-white p-3.5 rounded border border-slate-200 shadow-sm">
             <span class="text-slate-500 text-xs font-medium">Today's UPI Collected</span>
-            <div class="text-lg font-bold font-mono text-indigo-700 mt-1">₹{{ number_format($todayUpiIn, 2) }}</div>
+            <div class="text-lg font-bold font-mono text-indigo-700 mt-1">{{ $currency }}{{ number_format($todayUpiIn, 2) }}</div>
             <span class="text-[10px] text-slate-400">QR code / digital collections</span>
         </div>
         <div class="bg-white p-3.5 rounded border border-slate-200 shadow-sm">
             <span class="text-slate-500 text-xs font-medium">Today's Total Receipts (IN)</span>
-            <div class="text-lg font-bold font-mono text-slate-900 mt-1">₹{{ number_format($todayTotalIn, 2) }}</div>
+            <div class="text-lg font-bold font-mono text-slate-900 mt-1">{{ $currency }}{{ number_format($todayTotalIn, 2) }}</div>
             <span class="text-[10px] text-slate-400">Sales + Khata repayments</span>
         </div>
         <div class="bg-white p-3.5 rounded border border-slate-200 shadow-sm">
             <span class="text-slate-500 text-xs font-medium">Today's Total Payouts (OUT)</span>
-            <div class="text-lg font-bold font-mono text-rose-700 mt-1">₹{{ number_format($todayTotalOut, 2) }}</div>
+            <div class="text-lg font-bold font-mono text-rose-700 mt-1">{{ $currency }}{{ number_format($todayTotalOut, 2) }}</div>
             <span class="text-[10px] text-slate-400">Expenses + Supplier payments</span>
         </div>
     </div>
@@ -68,7 +68,7 @@
                         <th class="px-3 py-2.5 font-semibold">Type</th>
                         <th class="px-3 py-2.5 font-semibold">Party / Description</th>
                         <th class="px-3 py-2.5 font-semibold">Mode</th>
-                        <th class="px-3 py-2.5 font-semibold text-right font-mono">Amount ₹</th>
+                        <th class="px-3 py-2.5 font-semibold text-right font-mono">Amount {{ $currency }}</th>
                         <th class="px-3 py-2.5 font-semibold">Cashier</th>
                     </tr>
                 </thead>
@@ -95,7 +95,7 @@
                             </td>
                             <td class="px-3 py-2 uppercase font-semibold text-slate-700">{{ $p->payment_method }}</td>
                             <td class="px-3 py-2 text-right font-bold {{ in_array($p->type, ['sale_direct', 'customer_collection']) ? 'text-emerald-700' : 'text-rose-700' }}">
-                                {{ in_array($p->type, ['sale_direct', 'customer_collection']) ? '+' : '-' }}₹{{ number_format($p->amount, 2) }}
+                                {{ in_array($p->type, ['sale_direct', 'customer_collection']) ? '+' : '-' }}{{ $currency }}{{ number_format($p->amount, 2) }}
                             </td>
                             <td class="px-3 py-2 font-sans text-slate-600">{{ $p->user ? $p->user->name : '-' }}</td>
                         </tr>

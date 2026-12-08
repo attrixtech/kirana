@@ -7,12 +7,12 @@
         <div class="flex items-center gap-4">
             <div>
                 <span class="text-xs text-slate-500 font-medium">Today's Expenses:</span>
-                <span class="text-base font-bold font-mono text-rose-700 ml-1">₹{{ number_format($todayTotal, 2) }}</span>
+                <span class="text-base font-bold font-mono text-rose-700 ml-1">{{ $currency }}{{ number_format($todayTotal, 2) }}</span>
             </div>
             <div class="h-4 w-px bg-slate-200"></div>
             <div>
                 <span class="text-xs text-slate-500 font-medium">Month Total:</span>
-                <span class="text-base font-bold font-mono text-slate-900 ml-1">₹{{ number_format($monthTotal, 2) }}</span>
+                <span class="text-base font-bold font-mono text-slate-900 ml-1">{{ $currency }}{{ number_format($monthTotal, 2) }}</span>
             </div>
         </div>
 
@@ -35,7 +35,7 @@
                         <th class="px-3 py-2.5 font-semibold">Expense Title</th>
                         <th class="px-3 py-2.5 font-semibold">Category</th>
                         <th class="px-3 py-2.5 font-semibold">Method</th>
-                        <th class="px-3 py-2.5 font-semibold text-right font-mono">Amount ₹</th>
+                        <th class="px-3 py-2.5 font-semibold text-right font-mono">Amount {{ $currency }}</th>
                         <th class="px-3 py-2.5 font-semibold">Recorded By</th>
                         <th class="px-3 py-2.5 font-semibold text-right">Action</th>
                     </tr>
@@ -52,7 +52,7 @@
                             </td>
                             <td class="px-3 py-2 text-slate-700">{{ $e->category ? $e->category->name : '-' }}</td>
                             <td class="px-3 py-2 uppercase text-[10px] font-mono text-slate-600">{{ $e->payment_method }}</td>
-                            <td class="px-3 py-2 text-right font-mono font-bold text-rose-700">₹{{ number_format($e->amount, 2) }}</td>
+                            <td class="px-3 py-2 text-right font-mono font-bold text-rose-700">{{ $currency }}{{ number_format($e->amount, 2) }}</td>
                             <td class="px-3 py-2 text-slate-600">{{ $e->user ? $e->user->name : '-' }}</td>
                             <td class="px-3 py-2 text-right">
                                 <form action="{{ route('expenses.destroy', $e->id) }}" method="POST" class="inline"
@@ -109,7 +109,7 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1">Amount ₹ *</label>
+                        <label class="block font-medium text-slate-700 mb-1">Amount {{ $currency }} *</label>
                         <input type="number" step="1" min="1" name="amount" required placeholder="0.00"
                                class="w-full px-2.5 py-1.5 border border-slate-300 rounded font-mono font-bold text-rose-700">
                     </div>

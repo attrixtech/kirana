@@ -12,7 +12,7 @@
             <div class="h-4 w-px bg-slate-200"></div>
             <div>
                 <span class="text-xs text-slate-500 font-medium">Total Payable Outstanding:</span>
-                <span class="text-base font-bold font-mono text-amber-700 ml-1">₹{{ number_format($totalPayable, 2) }}</span>
+                <span class="text-base font-bold font-mono text-amber-700 ml-1">{{ $currency }}{{ number_format($totalPayable, 2) }}</span>
             </div>
         </div>
 
@@ -28,7 +28,7 @@
     <!-- Search Bar -->
     <div class="bg-white p-3 rounded border border-slate-200 shadow-sm">
         <form method="GET" action="{{ route('suppliers.index') }}" class="flex items-center gap-2 max-w-md text-xs">
-            <input type="text" name="search" value="{{ request('search') }}" placeholder="Search supplier name, mobile, GSTIN..."
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Search supplier name, mobile, {{ $taxIdLabel }}..."
                    class="flex-1 px-2.5 py-1.5 border border-slate-300 rounded">
             <button type="submit" class="px-3 py-1.5 bg-slate-800 text-white rounded font-medium">Search</button>
             <a href="{{ route('suppliers.index') }}" class="px-2 py-1.5 bg-slate-100 text-slate-600 rounded">Reset</a>
@@ -44,8 +44,8 @@
                         <th class="px-3 py-2.5 font-semibold">Supplier Name</th>
                         <th class="px-3 py-2.5 font-semibold">Contact Person</th>
                         <th class="px-3 py-2.5 font-semibold font-mono">Mobile</th>
-                        <th class="px-3 py-2.5 font-semibold font-mono">GSTIN</th>
-                        <th class="px-3 py-2.5 font-semibold text-right font-mono">Outstanding Payable ₹</th>
+                        <th class="px-3 py-2.5 font-semibold font-mono">{{ $taxIdLabel }}</th>
+                        <th class="px-3 py-2.5 font-semibold text-right font-mono">Outstanding Payable {{ $currency }}</th>
                         <th class="px-3 py-2.5 font-semibold text-center">Status</th>
                         <th class="px-3 py-2.5 font-semibold text-right">Actions</th>
                     </tr>
@@ -65,7 +65,7 @@
                             <td class="px-3 py-2 font-mono text-slate-600">{{ $s->mobile ?: '-' }}</td>
                             <td class="px-3 py-2 font-mono text-slate-500 text-[11px]">{{ $s->gstin ?: '-' }}</td>
                             <td class="px-3 py-2 text-right font-mono font-bold {{ $s->current_balance > 0 ? 'text-amber-700' : 'text-slate-700' }}">
-                                ₹{{ number_format($s->current_balance, 2) }}
+                                {{ $currency }}{{ number_format($s->current_balance, 2) }}
                             </td>
                             <td class="px-3 py-2 text-center">
                                 <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold {{ $s->is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700' }}">
@@ -116,11 +116,11 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1">GSTIN</label>
+                        <label class="block font-medium text-slate-700 mb-1">{{ $taxIdLabel }}</label>
                         <input type="text" name="gstin" placeholder="GST Number" class="w-full px-2.5 py-1.5 border border-slate-300 rounded font-mono">
                     </div>
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1">Opening Payable ₹</label>
+                        <label class="block font-medium text-slate-700 mb-1">Opening Payable {{ $currency }}</label>
                         <input type="number" step="1" min="0" name="opening_balance" value="0" class="w-full px-2.5 py-1.5 border border-slate-300 rounded font-mono">
                     </div>
                 </div>

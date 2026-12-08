@@ -61,7 +61,7 @@ class ExpenseController extends Controller
             'notes' => $expense->title,
         ]);
 
-        return back()->with('success', "Expense of ₹" . number_format($expense->amount, 2) . " recorded.");
+        return back()->with('success', "Expense of " . \App\Models\Setting::currencySymbol() . number_format($expense->amount, 2) . " recorded.");
     }
 
     public function destroy(Expense $expense)

@@ -18,4 +18,18 @@ class Setting extends Model
     {
         static::updateOrCreate(['key' => $key], ['value' => $value, 'group' => $group]);
     }
+
+    public static function currencySymbol(): string
+    {
+        try {
+            $symbol = static::get('currency_symbol');
+            if (is_string($symbol) && $symbol !== '') {
+                return $symbol;
+            }
+        } catch (\Throwable) {
+            // Fallback before migrations run
+        }
+
+        return \App\Support\CountryProfile::currencySymbol();
+    }
 }

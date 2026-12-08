@@ -46,7 +46,7 @@
                             <tr>
                                 <th class="px-2 py-2 font-semibold">Product *</th>
                                 <th class="px-2 py-2 font-semibold w-28">Return Qty *</th>
-                                <th class="px-2 py-2 font-semibold w-28">Unit Rate ₹ *</th>
+                                <th class="px-2 py-2 font-semibold w-28">Unit Rate {{ $currency }} *</th>
                                 <th class="px-2 py-2 font-semibold text-right w-24">Total</th>
                                 <th class="px-2 py-2 text-center w-8"></th>
                             </tr>
@@ -73,7 +73,7 @@
                                         <input type="number" step="0.5" min="0" :name="'items[' + idx + '][unit_price]'" x-model.number="row.unit_price" required
                                                class="w-full px-2 py-1 border border-slate-300 rounded text-xs font-mono text-right">
                                     </td>
-                                    <td class="px-2 py-1.5 text-right font-mono font-bold text-slate-900" x-text="'₹' + ((row.quantity || 0) * (row.unit_price || 0)).toFixed(2)">
+                                    <td class="px-2 py-1.5 text-right font-mono font-bold text-slate-900" x-text="@js($currency) + ((row.quantity || 0) * (row.unit_price || 0)).toFixed(2)">
                                     </td>
                                     <td class="px-2 py-1.5 text-center">
                                         <button type="button" @click="removeRow(idx)" class="text-slate-300 hover:text-red-600">&times;</button>
@@ -88,7 +88,7 @@
             <div class="flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
                 <div>
                     <span class="text-slate-500">Total Return Value:</span>
-                    <strong class="font-mono text-blue-800 text-sm ml-1" x-text="'₹' + total().toFixed(2)"></strong>
+                    <strong class="font-mono text-blue-800 text-sm ml-1" x-text="@js($currency) + total().toFixed(2)"></strong>
                 </div>
                 <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded font-bold text-xs shadow-sm">
                     Confirm Purchase Return & Deduct Stock

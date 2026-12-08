@@ -33,7 +33,7 @@
         <div>
             <span class="text-slate-400 block text-[11px]">Outstanding Udhaar</span>
             <span class="text-xl font-bold font-mono {{ $customer->current_balance > 0 ? 'text-red-600' : 'text-slate-900' }}">
-                ₹{{ number_format($customer->current_balance, 2) }}
+                {{ $currency }}{{ number_format($customer->current_balance, 2) }}
             </span>
         </div>
         <div>
@@ -46,7 +46,7 @@
         </div>
         <div>
             <span class="text-slate-400 block text-[11px]">Opening Balance</span>
-            <span class="font-mono text-slate-700">₹{{ number_format($customer->opening_balance, 2) }}</span>
+            <span class="font-mono text-slate-700">{{ $currency }}{{ number_format($customer->opening_balance, 2) }}</span>
         </div>
     </div>
 
@@ -63,9 +63,9 @@
                         <th class="px-3 py-2 font-mono">Date</th>
                         <th class="px-3 py-2">Transaction Details</th>
                         <th class="px-3 py-2">Method</th>
-                        <th class="px-3 py-2 text-right text-red-700 font-mono">Debit (Udhaar ₹)</th>
-                        <th class="px-3 py-2 text-right text-emerald-700 font-mono">Credit (Paid ₹)</th>
-                        <th class="px-3 py-2 text-right font-mono font-bold">Balance ₹</th>
+                        <th class="px-3 py-2 text-right text-red-700 font-mono">Debit (Udhaar {{ $currency }})</th>
+                        <th class="px-3 py-2 text-right text-emerald-700 font-mono">Credit (Paid {{ $currency }})</th>
+                        <th class="px-3 py-2 text-right font-mono font-bold">Balance {{ $currency }}</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 font-mono text-[11px]">
@@ -75,13 +75,13 @@
                             <td class="px-3 py-2 font-sans font-medium text-slate-800">{{ $ledger->description }}</td>
                             <td class="px-3 py-2 font-sans uppercase text-[10px]">{{ $ledger->payment_method ?: '-' }}</td>
                             <td class="px-3 py-2 text-right text-red-600 font-bold">
-                                {{ $ledger->debit > 0 ? '₹' . number_format($ledger->debit, 2) : '-' }}
+                                {{ $ledger->debit > 0 ? $currency . number_format($ledger->debit, 2) : '-' }}
                             </td>
                             <td class="px-3 py-2 text-right text-emerald-700 font-bold">
-                                {{ $ledger->credit > 0 ? '₹' . number_format($ledger->credit, 2) : '-' }}
+                                {{ $ledger->credit > 0 ? $currency . number_format($ledger->credit, 2) : '-' }}
                             </td>
                             <td class="px-3 py-2 text-right font-bold {{ $ledger->balance > 0 ? 'text-red-700' : 'text-slate-800' }}">
-                                ₹{{ number_format($ledger->balance, 2) }}
+                                {{ $currency }}{{ number_format($ledger->balance, 2) }}
                             </td>
                         </tr>
                     @empty
@@ -105,11 +105,11 @@
                 @csrf
                 <div class="bg-slate-50 p-2.5 rounded border border-slate-200 flex justify-between items-center">
                     <span class="text-slate-500">Current Outstanding:</span>
-                    <strong class="text-red-600 font-mono text-sm">₹{{ number_format($customer->current_balance, 2) }}</strong>
+                    <strong class="text-red-600 font-mono text-sm">{{ $currency }}{{ number_format($customer->current_balance, 2) }}</strong>
                 </div>
 
                 <div>
-                    <label class="block font-medium text-slate-700 mb-1">Amount Received ₹ *</label>
+                    <label class="block font-medium text-slate-700 mb-1">Amount Received {{ $currency }} *</label>
                     <input type="number" step="1" min="1" max="{{ $customer->current_balance ?: 999999 }}"
                            name="amount" value="{{ $customer->current_balance }}" required
                            class="w-full px-2.5 py-1.5 border border-slate-300 rounded font-mono font-bold text-emerald-700 text-sm">

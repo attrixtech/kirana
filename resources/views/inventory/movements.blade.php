@@ -44,7 +44,7 @@
                         <th class="px-3 py-2.5 font-semibold text-center font-mono">Before</th>
                         <th class="px-3 py-2.5 font-semibold text-center font-mono">Change</th>
                         <th class="px-3 py-2.5 font-semibold text-center font-mono">After</th>
-                        <th class="px-3 py-2.5 font-semibold text-right font-mono">Value ₹</th>
+                        <th class="px-3 py-2.5 font-semibold text-right font-mono">Value {{ $currency }}</th>
                         <th class="px-3 py-2.5 font-semibold">User</th>
                         <th class="px-3 py-2.5 font-semibold">Notes / Reference</th>
                     </tr>
@@ -64,7 +64,7 @@
                                 {{ $m->quantity_change > 0 ? '+' : '' }}{{ (float)$m->quantity_change }}
                             </td>
                             <td class="px-3 py-2 text-center font-bold text-slate-900">{{ (float)$m->quantity_after }}</td>
-                            <td class="px-3 py-2 text-right text-slate-700">₹{{ number_format($m->total_value, 2) }}</td>
+                            <td class="px-3 py-2 text-right text-slate-700">{{ $currency }}{{ number_format($m->total_value, 2) }}</td>
                             <td class="px-3 py-2 font-sans text-slate-600">{{ $m->user ? $m->user->name : 'System' }}</td>
                             <td class="px-3 py-2 font-sans text-slate-500 truncate max-w-xs">{{ $m->notes }}</td>
                         </tr>

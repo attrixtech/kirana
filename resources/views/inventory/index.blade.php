@@ -6,7 +6,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
         <div class="bg-white p-3.5 rounded border border-slate-200 shadow-sm">
             <span class="text-slate-500 text-xs font-medium">Total Stock Valuation</span>
-            <div class="text-lg font-bold font-mono text-emerald-800 mt-1">₹{{ number_format($totalValuation, 2) }}</div>
+            <div class="text-lg font-bold font-mono text-emerald-800 mt-1">{{ $currency }}{{ number_format($totalValuation, 2) }}</div>
             <span class="text-[10px] text-slate-400">Inventory asset value (Cost)</span>
         </div>
         <div class="bg-white p-3.5 rounded border border-slate-200 shadow-sm">
@@ -79,9 +79,9 @@
                                 </span>
                             </td>
                             <td class="px-3 py-2 text-center font-mono text-slate-500">{{ (float)$p->min_stock_alert }} {{ $p->unit }}</td>
-                            <td class="px-3 py-2 text-right font-mono text-slate-600">₹{{ number_format($p->purchase_price, 2) }}</td>
+                            <td class="px-3 py-2 text-right font-mono text-slate-600">{{ $currency }}{{ number_format($p->purchase_price, 2) }}</td>
                             <td class="px-3 py-2 text-right font-mono font-bold text-slate-900">
-                                ₹{{ number_format($p->current_stock * $p->purchase_price, 2) }}
+                                {{ $currency }}{{ number_format($p->current_stock * $p->purchase_price, 2) }}
                             </td>
                             <td class="px-3 py-2 font-mono text-[11px] {{ $p->isExpired() ? 'text-red-600 font-bold' : ($p->isNearingExpiry() ? 'text-orange-600 font-semibold' : 'text-slate-500') }}">
                                 {{ $p->expiry_date ? $p->expiry_date->format('d/m/Y') : '-' }}

@@ -13,14 +13,14 @@
             <p class="text-xs text-slate-500 mt-0.5">
                 Contact: {{ $supplier->contact_person ?: '-' }} &bull;
                 Mobile: <span class="font-mono">{{ $supplier->mobile ?: '-' }}</span> &bull;
-                GSTIN: <span class="font-mono">{{ $supplier->gstin ?: '-' }}</span>
+                {{ $taxIdLabel }}: <span class="font-mono">{{ $supplier->gstin ?: '-' }}</span>
             </p>
         </div>
 
         <div class="flex items-center gap-2">
             <div class="px-3 py-1.5 rounded bg-amber-50 border border-amber-200 text-center">
                 <span class="text-[10px] text-amber-700 font-bold uppercase block">Outstanding Payable</span>
-                <span class="text-base font-extrabold font-mono text-amber-800">₹{{ number_format($supplier->current_balance, 2) }}</span>
+                <span class="text-base font-extrabold font-mono text-amber-800">{{ $currency }}{{ number_format($supplier->current_balance, 2) }}</span>
             </div>
 
             <button type="button" @click="payModal = true"
@@ -49,7 +49,7 @@
                         <th class="px-3 py-2 font-semibold">Method</th>
                         <th class="px-3 py-2 font-semibold text-right font-mono">Debit (-) [Paid/Return]</th>
                         <th class="px-3 py-2 font-semibold text-right font-mono">Credit (+) [Purchases]</th>
-                        <th class="px-3 py-2 font-semibold text-right font-mono">Balance Payable ₹</th>
+                        <th class="px-3 py-2 font-semibold text-right font-mono">Balance Payable {{ $currency }}</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 font-mono text-[11px]">
@@ -61,13 +61,13 @@
                             </td>
                             <td class="px-3 py-2 uppercase text-[10px] text-slate-500">{{ $ledger->payment_method ?: '-' }}</td>
                             <td class="px-3 py-2 text-right text-emerald-700 font-bold">
-                                {{ $ledger->debit > 0 ? '₹' . number_format($ledger->debit, 2) : '-' }}
+                                {{ $ledger->debit > 0 ? $currency . number_format($ledger->debit, 2) : '-' }}
                             </td>
                             <td class="px-3 py-2 text-right text-amber-700 font-bold">
-                                {{ $ledger->credit > 0 ? '₹' . number_format($ledger->credit, 2) : '-' }}
+                                {{ $ledger->credit > 0 ? $currency . number_format($ledger->credit, 2) : '-' }}
                             </td>
                             <td class="px-3 py-2 text-right font-bold text-slate-900">
-                                ₹{{ number_format($ledger->balance, 2) }}
+                                {{ $currency }}{{ number_format($ledger->balance, 2) }}
                             </td>
                         </tr>
                     @empty
@@ -91,7 +91,7 @@
                 @csrf
                 <div>
                     <label class="block font-medium text-slate-500 mb-1">Payable Balance</label>
-                    <div class="text-base font-bold text-amber-700 font-mono">₹{{ number_format($supplier->current_balance, 2) }}</div>
+                    <div class="text-base font-bold text-amber-700 font-mono">{{ $currency }}{{ number_format($supplier->current_balance, 2) }}</div>
                 </div>
                 <div>
                     <label class="block font-medium text-slate-700 mb-1">Payment Date *</label>
@@ -99,7 +99,7 @@
                            class="w-full px-2.5 py-1.5 border border-slate-300 rounded font-mono">
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-700 mb-1">Amount Paid ₹ *</label>
+                    <label class="block font-medium text-slate-700 mb-1">Amount Paid {{ $currency }} *</label>
                     <input type="number" step="1" min="1" name="amount" value="{{ (float)$supplier->current_balance }}" required
                            class="w-full px-2.5 py-1.5 border border-slate-300 rounded font-mono font-bold text-emerald-800 text-sm">
                 </div>

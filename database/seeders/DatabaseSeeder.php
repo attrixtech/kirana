@@ -21,18 +21,23 @@ use App\Models\Payment;
 use App\Models\StockMovement;
 use App\Models\CustomerLedger;
 use App\Models\SupplierLedger;
+use App\Support\CountryProfile;
 use Carbon\Carbon;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $seedCountry = CountryProfile::seedCode();
+        $currencySymbol = CountryProfile::currencySymbol($seedCountry);
+        $brandDomain = CountryProfile::brandDomain();
+
         // 1. Users
         $admin = User::firstOrCreate(
-            ['email' => 'admin@kirana.com'],
+            ['email' => CountryProfile::demoEmail('admin')],
             [
                 'name' => 'Store Owner (Admin)',
-                'phone' => '9876543210',
+                'phone' => CountryProfile::phone($seedCountry),
                 'role' => 'admin',
                 'password' => Hash::make('password'),
                 'is_active' => true,
@@ -40,10 +45,10 @@ class DatabaseSeeder extends Seeder
         );
 
         $manager = User::firstOrCreate(
-            ['email' => 'manager@kirana.com'],
+            ['email' => CountryProfile::demoEmail('manager')],
             [
                 'name' => 'Store Manager',
-                'phone' => '9876543211',
+                'phone' => CountryProfile::samplePhone(0, $seedCountry),
                 'role' => 'manager',
                 'password' => Hash::make('password'),
                 'is_active' => true,
@@ -51,10 +56,10 @@ class DatabaseSeeder extends Seeder
         );
 
         $cashier = User::firstOrCreate(
-            ['email' => 'cashier@kirana.com'],
+            ['email' => CountryProfile::demoEmail('cashier')],
             [
                 'name' => 'Counter Cashier',
-                'phone' => '9876543212',
+                'phone' => CountryProfile::samplePhone(1, $seedCountry),
                 'role' => 'cashier',
                 'password' => Hash::make('password'),
                 'is_active' => true,
@@ -62,10 +67,10 @@ class DatabaseSeeder extends Seeder
         );
 
         User::firstOrCreate(
-            ['email' => 'inventory@kirana.com'],
+            ['email' => CountryProfile::demoEmail('inventory')],
             [
                 'name' => 'Inventory Assistant',
-                'phone' => '9876543213',
+                'phone' => CountryProfile::samplePhone(2, $seedCountry),
                 'role' => 'inventory',
                 'password' => Hash::make('password'),
                 'is_active' => true,
@@ -74,18 +79,18 @@ class DatabaseSeeder extends Seeder
 
         // 2. Settings
         $settings = [
-            'shop_name' => 'Shri Laxmi Kirana & Super Store',
-            'shop_tagline' => 'Fresh Groceries & Daily Needs',
-            'shop_address' => 'Shop No. 12, Main Market Road, Near Gandhi Chowk, Bangalore - 560001',
-            'shop_mobile' => '+91 98765 43210',
-            'shop_email' => 'info@laxmikirana.com',
-            'shop_gstin' => '29ABCDE1234F1Z5',
-            'invoice_prefix' => 'KIR-',
+            'shop_name' => config('branding.name'),
+            'shop_tagline' => config('branding.tagline'),
+            'shop_address' => CountryProfile::fullAddress($seedCountry),
+            'shop_mobile' => CountryProfile::phone($seedCountry),
+            'shop_email' => CountryProfile::brandEmail('info'),
+            'shop_gstin' => CountryProfile::taxId($seedCountry),
+            'invoice_prefix' => 'INV-',
             'invoice_footer' => 'Thank you for shopping with us! No cash refund on opened packets. Visit again!',
-            'currency_symbol' => '₹',
+            'currency_symbol' => $currencySymbol,
             'receipt_format' => 'thermal', // thermal or a4
             'low_stock_threshold' => '10',
-            'whatsapp_template' => 'Dear {customer_name}, your outstanding udhaar balance at Shri Laxmi Kirana is ₹{balance}. Please pay via UPI or at the shop. Thank you!',
+            'whatsapp_template' => "Dear {customer_name}, your outstanding balance at {shop_name} is {$currencySymbol}{balance}. Please pay at your convenience. Thank you!",
         ];
 
         foreach ($settings as $k => $v) {
@@ -135,44 +140,44 @@ class DatabaseSeeder extends Seeder
 
         // 6. Suppliers
         $sup1 = Supplier::firstOrCreate(
-            ['name' => 'Shri Krishna Wholesale Traders'],
+            ['name' => CountryProfile::sampleCompany(0, $seedCountry)],
             [
-                'contact_person' => 'Ramesh Patel',
-                'mobile' => '9811122233',
-                'email' => 'ramesh@krishnagrains.com',
-                'address' => 'Gala 14, APMC Grain Market, Bangalore',
-                'gstin' => '29AAAAA1111A1Z1',
+                'contact_person' => CountryProfile::samplePerson(3, $seedCountry),
+                'mobile' => CountryProfile::samplePhone(0, $seedCountry),
+                'email' => 'grains@' . $brandDomain,
+                'address' => CountryProfile::sampleLocation(0, $seedCountry)['full'],
+                'gstin' => CountryProfile::sampleTaxId(0, $seedCountry),
                 'opening_balance' => 0.00,
                 'current_balance' => 12500.00,
-                'notes' => 'Primary supplier for Grains, Rice, Atta and Dals',
+                'notes' => 'Primary supplier for Grains, Rice, Flour and Pulses',
             ]
         );
 
         $sup2 = Supplier::firstOrCreate(
-            ['name' => 'Om Sai FMCG Distributors'],
+            ['name' => CountryProfile::sampleCompany(1, $seedCountry)],
             [
-                'contact_person' => 'Suresh Sharma',
-                'mobile' => '9822233344',
-                'email' => 'sales@omsaifmcg.com',
-                'address' => 'Plot 45, Peenya Industrial Area, Bangalore',
-                'gstin' => '29BBBBB2222B1Z2',
+                'contact_person' => CountryProfile::samplePerson(4, $seedCountry),
+                'mobile' => CountryProfile::samplePhone(1, $seedCountry),
+                'email' => 'fmcg@' . $brandDomain,
+                'address' => CountryProfile::sampleLocation(1, $seedCountry)['full'],
+                'gstin' => CountryProfile::sampleTaxId(1, $seedCountry),
                 'opening_balance' => 0.00,
                 'current_balance' => 5400.00,
-                'notes' => 'Authorized distributor for Parle, Britannia, Surf Excel, Colgate',
+                'notes' => 'Authorized distributor for FMCG and packaged goods',
             ]
         );
 
         $sup3 = Supplier::firstOrCreate(
-            ['name' => 'Tirupati Dairy & Cold Chain'],
+            ['name' => CountryProfile::sampleCompany(2, $seedCountry)],
             [
-                'contact_person' => 'Venkat Rao',
-                'mobile' => '9833344455',
-                'email' => 'venkat@tirupatidairy.com',
-                'address' => 'Dairy Circle, Bannerghatta Road, Bangalore',
-                'gstin' => '29CCCCC3333C1Z3',
+                'contact_person' => CountryProfile::samplePerson(5, $seedCountry),
+                'mobile' => CountryProfile::samplePhone(2, $seedCountry),
+                'email' => 'dairy@' . $brandDomain,
+                'address' => CountryProfile::sampleLocation(2, $seedCountry)['full'],
+                'gstin' => CountryProfile::sampleTaxId(2, $seedCountry),
                 'opening_balance' => 0.00,
                 'current_balance' => 0.00,
-                'notes' => 'Daily supplier for Amul and fresh dairy products',
+                'notes' => 'Daily supplier for fresh dairy and chilled products',
             ]
         );
 
@@ -189,24 +194,24 @@ class DatabaseSeeder extends Seeder
         );
 
         $cust1 = Customer::firstOrCreate(
-            ['mobile' => '9845012345'],
+            ['mobile' => CountryProfile::samplePhone(3, $seedCountry)],
             [
-                'name' => 'Rajesh Kumar',
-                'email' => 'rajesh.k@gmail.com',
-                'address' => 'Flat 204, Shanti Apartments, 4th Cross',
+                'name' => CountryProfile::samplePerson(0, $seedCountry),
+                'email' => 'customer1@' . $brandDomain,
+                'address' => CountryProfile::sampleLocation(3, $seedCountry)['full'],
                 'customer_type' => 'regular',
                 'opening_balance' => 0.00,
                 'current_balance' => 1450.00,
-                'notes' => 'Monthly khata customer. Clears on 5th of every month.',
+                'notes' => 'Monthly credit customer. Clears on 5th of every month.',
             ]
         );
 
         $cust2 = Customer::firstOrCreate(
-            ['mobile' => '9845023456'],
+            ['mobile' => CountryProfile::samplePhone(4, $seedCountry)],
             [
-                'name' => 'Priya Sharma',
-                'email' => 'priya.s@yahoo.com',
-                'address' => 'House No. 42, 2nd Main, Gandhi Nagar',
+                'name' => CountryProfile::samplePerson(1, $seedCountry),
+                'email' => 'customer2@' . $brandDomain,
+                'address' => CountryProfile::sampleLocation(4, $seedCountry)['full'],
                 'customer_type' => 'regular',
                 'opening_balance' => 0.00,
                 'current_balance' => 820.00,
@@ -215,28 +220,28 @@ class DatabaseSeeder extends Seeder
         );
 
         $cust3 = Customer::firstOrCreate(
-            ['mobile' => '9845034567'],
+            ['mobile' => CountryProfile::samplePhone(5, $seedCountry)],
             [
-                'name' => 'Amit Verma',
-                'email' => 'amit.verma@techmail.com',
-                'address' => 'Villa 11, Green Woods Layout',
+                'name' => CountryProfile::samplePerson(2, $seedCountry),
+                'email' => 'customer3@' . $brandDomain,
+                'address' => CountryProfile::sampleLocation(5, $seedCountry)['full'],
                 'customer_type' => 'regular',
                 'opening_balance' => 0.00,
                 'current_balance' => 3100.00,
-                'notes' => 'Pending udhaar for 3 weeks',
+                'notes' => 'Pending balance for 3 weeks',
             ]
         );
 
         $cust4 = Customer::firstOrCreate(
-            ['mobile' => '9845056789'],
+            ['mobile' => CountryProfile::samplePhone(6, $seedCountry)],
             [
-                'name' => 'Hotel Annapurna & Canteen',
-                'email' => 'annapurna.canteen@gmail.com',
-                'address' => 'Station Road, Near Bus Stand',
+                'name' => CountryProfile::sampleCompany(3, $seedCountry),
+                'email' => 'wholesale@' . $brandDomain,
+                'address' => CountryProfile::sampleLocation(6, $seedCountry)['full'],
                 'customer_type' => 'wholesale',
                 'opening_balance' => 0.00,
                 'current_balance' => 7500.00,
-                'notes' => 'Wholesale bulk buyer (Rice, Dal, Oil)',
+                'notes' => 'Wholesale bulk buyer (Rice, Pulses, Oil)',
             ]
         );
 

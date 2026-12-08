@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Setting;
+use App\Support\CountryProfile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
@@ -11,19 +12,20 @@ class SettingController extends Controller
 {
     public function index()
     {
+        $currency = Setting::currencySymbol();
         $settings = [
-            'shop_name' => Setting::get('shop_name', 'Kirana Super Store'),
-            'shop_tagline' => Setting::get('shop_tagline', 'Fresh Groceries'),
-            'shop_address' => Setting::get('shop_address', ''),
-            'shop_mobile' => Setting::get('shop_mobile', ''),
-            'shop_email' => Setting::get('shop_email', ''),
-            'shop_gstin' => Setting::get('shop_gstin', ''),
-            'invoice_prefix' => Setting::get('invoice_prefix', 'KIR-'),
+            'shop_name' => Setting::get('shop_name', config('branding.name')),
+            'shop_tagline' => Setting::get('shop_tagline', config('branding.tagline')),
+            'shop_address' => Setting::get('shop_address', CountryProfile::fullAddress()),
+            'shop_mobile' => Setting::get('shop_mobile', CountryProfile::phone()),
+            'shop_email' => Setting::get('shop_email', CountryProfile::brandEmail('info')),
+            'shop_gstin' => Setting::get('shop_gstin', CountryProfile::taxId()),
+            'invoice_prefix' => Setting::get('invoice_prefix', 'INV-'),
             'invoice_footer' => Setting::get('invoice_footer', 'Thank you for shopping with us!'),
-            'currency_symbol' => Setting::get('currency_symbol', '₹'),
+            'currency_symbol' => $currency,
             'receipt_format' => Setting::get('receipt_format', 'thermal'),
             'low_stock_threshold' => Setting::get('low_stock_threshold', '10'),
-            'whatsapp_template' => Setting::get('whatsapp_template', 'Dear {customer_name}, your outstanding udhaar balance at {shop_name} is ₹{balance}. Please pay via UPI or at the shop. Thank you!'),
+            'whatsapp_template' => Setting::get('whatsapp_template', "Dear {customer_name}, your outstanding balance at {shop_name} is {$currency}{balance}. Please pay at your convenience. Thank you!"),
         ];
 
         return view('settings.index', compact('settings'));

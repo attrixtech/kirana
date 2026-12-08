@@ -81,7 +81,7 @@
                 </div>
                 <div>
                     <label class="block font-medium text-slate-700 mb-1">Email Address *</label>
-                    <input type="email" name="email" required placeholder="staff@kirana.com" class="w-full px-2.5 py-1.5 border border-slate-300 rounded">
+                    <input type="email" name="email" required placeholder="{{ \App\Support\CountryProfile::demoEmail('staff') }}" class="w-full px-2.5 py-1.5 border border-slate-300 rounded">
                 </div>
                 <div>
                     <label class="block font-medium text-slate-700 mb-1">Phone Number</label>

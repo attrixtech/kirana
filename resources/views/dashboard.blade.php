@@ -1,6 +1,9 @@
 @extends('layouts.app')
 
 @section('content')
+@php
+    $currency = \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol());
+@endphp
 <div class="space-y-4">
     <!-- Top Summary Banner -->
     <div class="bg-white border border-slate-200 rounded p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
@@ -9,7 +12,7 @@
                 Welcome back, {{ auth()->user()->name }}
             </h3>
             <p class="text-xs text-slate-500">
-                {{ \App\Models\Setting::get('shop_name', 'thrumble.kirana') }} &bull; Today's Business Overview
+                {{ \App\Models\Setting::get('shop_name', config('branding.name')) }} &bull; Today's Business Overview
             </p>
         </div>
         <div class="flex items-center gap-2">
@@ -35,7 +38,7 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
             </div>
             <div class="mt-1 flex items-baseline justify-between">
-                <span class="text-base font-bold text-slate-900 font-mono">₹{{ number_format($todaySalesAmount, 2) }}</span>
+                <span class="text-base font-bold text-slate-900 font-mono">{{ $currency }}{{ number_format($todaySalesAmount, 2) }}</span>
             </div>
             <div class="text-[10px] text-slate-400 mt-0.5">{{ $todaySalesCount }} bills today</div>
         </div>
@@ -47,7 +50,7 @@
                 <span class="w-2 h-2 rounded-full bg-blue-500"></span>
             </div>
             <div class="mt-1 flex items-baseline justify-between">
-                <span class="text-base font-bold text-slate-900 font-mono">₹{{ number_format($todayPurchasesAmount, 2) }}</span>
+                <span class="text-base font-bold text-slate-900 font-mono">{{ $currency }}{{ number_format($todayPurchasesAmount, 2) }}</span>
             </div>
             <div class="text-[10px] text-slate-400 mt-0.5">Stock received</div>
         </div>
@@ -59,7 +62,7 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
             </div>
             <div class="mt-1 flex items-baseline justify-between">
-                <span class="text-base font-bold text-emerald-700 font-mono">₹{{ number_format($todayGrossProfit, 2) }}</span>
+                <span class="text-base font-bold text-emerald-700 font-mono">{{ $currency }}{{ number_format($todayGrossProfit, 2) }}</span>
             </div>
             <div class="text-[10px] text-slate-400 mt-0.5">Sales minus buy cost</div>
         </div>
@@ -71,7 +74,7 @@
                 <span class="text-emerald-600 text-xs font-bold">Cash</span>
             </div>
             <div class="mt-1 flex items-baseline justify-between">
-                <span class="text-base font-bold text-slate-900 font-mono">₹{{ number_format($todayCashCollected, 2) }}</span>
+                <span class="text-base font-bold text-slate-900 font-mono">{{ $currency }}{{ number_format($todayCashCollected, 2) }}</span>
             </div>
             <div class="text-[10px] text-slate-400 mt-0.5">Physical counter cash</div>
         </div>
@@ -83,7 +86,7 @@
                 <span class="text-indigo-600 text-xs font-bold">UPI</span>
             </div>
             <div class="mt-1 flex items-baseline justify-between">
-                <span class="text-base font-bold text-indigo-700 font-mono">₹{{ number_format($todayUpiCollected, 2) }}</span>
+                <span class="text-base font-bold text-indigo-700 font-mono">{{ $currency }}{{ number_format($todayUpiCollected, 2) }}</span>
             </div>
             <div class="text-[10px] text-slate-400 mt-0.5">GPay, PhonePe, Paytm</div>
         </div>
@@ -95,9 +98,9 @@
                 <span class="w-2 h-2 rounded-full bg-rose-400"></span>
             </div>
             <div class="mt-1 flex items-baseline justify-between">
-                <span class="text-base font-bold text-rose-700 font-mono">₹{{ number_format($todayExpenses, 2) }}</span>
+                <span class="text-base font-bold text-rose-700 font-mono">{{ $currency }}{{ number_format($todayExpenses, 2) }}</span>
             </div>
-            <div class="text-[10px] text-slate-400 mt-0.5">Month: ₹{{ number_format($monthExpenses, 0) }}</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Month: {{ $currency }}{{ number_format($monthExpenses, 0) }}</div>
         </div>
 
         <!-- 7. Customer Udhaar -->
@@ -107,7 +110,7 @@
                 <span class="w-2 h-2 rounded-full bg-red-500"></span>
             </div>
             <div class="mt-1 flex items-baseline justify-between">
-                <span class="text-base font-bold text-red-600 font-mono">₹{{ number_format($totalCustomerOutstanding, 2) }}</span>
+                <span class="text-base font-bold text-red-600 font-mono">{{ $currency }}{{ number_format($totalCustomerOutstanding, 2) }}</span>
             </div>
             <div class="text-[10px] text-slate-400 mt-0.5"><a href="{{ route('udhaar.index') }}" class="text-blue-600 hover:underline">View Khata &rarr;</a></div>
         </div>
@@ -119,7 +122,7 @@
                 <span class="w-2 h-2 rounded-full bg-amber-500"></span>
             </div>
             <div class="mt-1 flex items-baseline justify-between">
-                <span class="text-base font-bold text-amber-700 font-mono">₹{{ number_format($totalSupplierOutstanding, 2) }}</span>
+                <span class="text-base font-bold text-amber-700 font-mono">{{ $currency }}{{ number_format($totalSupplierOutstanding, 2) }}</span>
             </div>
             <div class="text-[10px] text-slate-400 mt-0.5">Amount to pay vendors</div>
         </div>
@@ -200,7 +203,7 @@
                     @endphp
                     <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
                         <div class="text-[10px] font-mono text-slate-600 group-hover:text-emerald-700 font-medium">
-                            ₹{{ number_format($m['total'], 0) }}
+                            {{ $currency }}{{ number_format($m['total'], 0) }}
                         </div>
                         <div class="w-full max-w-[48px] bg-slate-200 group-hover:bg-emerald-600 rounded-t transition-all"
                              style="height: {{ $pct }}%;"></div>
@@ -221,7 +224,7 @@
                 <div class="space-y-2 mt-3">
                     <a href="{{ route('pos') }}" class="flex items-center justify-between p-2 rounded border border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100 transition-colors">
                         <div class="flex items-center gap-2">
-                            <span class="w-6 h-6 rounded bg-emerald-600 text-white flex items-center justify-center font-bold text-xs">₹</span>
+                            <span class="w-6 h-6 rounded bg-emerald-600 text-white flex items-center justify-center font-bold text-xs">{{ $currency }}</span>
                             <div>
                                 <p class="text-xs font-bold text-emerald-900">Start POS Sale</p>
                                 <p class="text-[10px] text-emerald-700">Scan barcode or search product</p>
@@ -309,7 +312,7 @@
                                 </span>
                             </td>
                             <td class="px-3 py-2 text-right font-mono font-bold text-slate-900">
-                                ₹{{ number_format($sale->grand_total, 2) }}
+                                {{ $currency }}{{ number_format($sale->grand_total, 2) }}
                             </td>
                             <td class="px-3 py-2 text-center">
                                 <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold capitalize {{ $sale->payment_status === 'paid' ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700' }}">
@@ -360,7 +363,7 @@
                                 {{ $purch->supplier_invoice_no ?: '-' }}
                             </td>
                             <td class="px-3 py-2 text-right font-mono font-bold text-slate-900">
-                                ₹{{ number_format($purch->grand_total, 2) }}
+                                {{ $currency }}{{ number_format($purch->grand_total, 2) }}
                             </td>
                             <td class="px-3 py-2 text-center">
                                 <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold capitalize {{ $purch->payment_status === 'paid' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700' }}">

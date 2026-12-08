@@ -135,7 +135,7 @@ class SupplierController extends Controller
             ]);
 
             DB::commit();
-            return back()->with('success', "Payment of ₹" . number_format($amount, 2) . " to '{$supplier->name}' recorded.");
+            return back()->with('success', "Payment of " . \App\Models\Setting::currencySymbol() . number_format($amount, 2) . " to '{$supplier->name}' recorded.");
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->with('error', 'Failed to record payment: ' . $e->getMessage());

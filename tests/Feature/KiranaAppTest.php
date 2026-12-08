@@ -12,6 +12,7 @@ use App\Models\Sale;
 use App\Models\StockMovement;
 use App\Models\Supplier;
 use App\Models\User;
+use App\Support\CountryProfile;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -28,7 +29,7 @@ class KiranaAppTest extends TestCase
 
     public function test_login_and_all_authenticated_pages_load_successfully(): void
     {
-        $admin = User::where('email', 'admin@kirana.com')->firstOrFail();
+        $admin = User::where('email', CountryProfile::demoEmail('admin'))->firstOrFail();
 
         $this->get('/login')->assertStatus(200);
 
@@ -67,7 +68,7 @@ class KiranaAppTest extends TestCase
 
     public function test_pos_cash_sale_deducts_stock_once_and_records_payment(): void
     {
-        $cashier = User::where('email', 'cashier@kirana.com')->firstOrFail();
+        $cashier = User::where('email', CountryProfile::demoEmail('cashier'))->firstOrFail();
         $product = Product::where('sku', 'RIC-002')->firstOrFail(); // Loose Sona Masoori Rice (kg)
         $initialStock = (float) $product->current_stock;
 
@@ -99,8 +100,8 @@ class KiranaAppTest extends TestCase
 
     public function test_pos_udhaar_sale_updates_customer_balance_and_ledger_and_repayment(): void
     {
-        $admin = User::where('email', 'admin@kirana.com')->firstOrFail();
-        $customer = Customer::where('name', 'Priya Sharma')->firstOrFail();
+        $admin = User::where('email', CountryProfile::demoEmail('admin'))->firstOrFail();
+        $customer = Customer::where('name', CountryProfile::samplePerson(1))->firstOrFail();
         $product = Product::where('sku', 'ATT-001')->firstOrFail();
         $initialBalance = (float) $customer->current_balance;
 
@@ -131,7 +132,7 @@ class KiranaAppTest extends TestCase
 
     public function test_purchase_inward_increases_stock_and_updates_supplier_balance(): void
     {
-        $admin = User::where('email', 'admin@kirana.com')->firstOrFail();
+        $admin = User::where('email', CountryProfile::demoEmail('admin'))->firstOrFail();
         $supplier = Supplier::firstOrFail();
         $product = Product::where('sku', 'SPI-003')->firstOrFail();
 
@@ -170,7 +171,7 @@ class KiranaAppTest extends TestCase
 
     public function test_reports_csv_export_returns_csv(): void
     {
-        $admin = User::where('email', 'admin@kirana.com')->firstOrFail();
+        $admin = User::where('email', CountryProfile::demoEmail('admin'))->firstOrFail();
         $this->actingAs($admin);
 
         $response = $this->get(route('reports.export', ['type' => 'sales']));

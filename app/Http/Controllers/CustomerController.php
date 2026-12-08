@@ -140,7 +140,7 @@ class CustomerController extends Controller
             ]);
 
             DB::commit();
-            return back()->with('success', "Payment of ₹" . number_format($amount, 2) . " from '{$customer->name}' received and Khata updated.");
+            return back()->with('success', "Payment of " . \App\Models\Setting::currencySymbol() . number_format($amount, 2) . " from '{$customer->name}' received and Khata updated.");
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->with('error', 'Failed to record payment: ' . $e->getMessage());

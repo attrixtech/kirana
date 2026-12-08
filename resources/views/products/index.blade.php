@@ -79,13 +79,13 @@
                                 {{ $p->category ? $p->category->name : '-' }}
                             </td>
                             <td class="px-3 py-2 text-right font-mono text-slate-600">
-                                ₹{{ number_format($p->purchase_price, 2) }}
+                                {{ $currency }}{{ number_format($p->purchase_price, 2) }}
                             </td>
                             <td class="px-3 py-2 text-right font-mono font-bold text-emerald-700">
-                                ₹{{ number_format($p->selling_price, 2) }}
+                                {{ $currency }}{{ number_format($p->selling_price, 2) }}
                             </td>
                             <td class="px-3 py-2 text-right font-mono text-slate-400">
-                                ₹{{ number_format($p->mrp, 2) }}
+                                {{ $currency }}{{ number_format($p->mrp, 2) }}
                             </td>
                             <td class="px-3 py-2 text-center font-mono">
                                 <span class="px-2 py-0.5 rounded font-bold {{ $p->isLowStock() ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-800' }}">

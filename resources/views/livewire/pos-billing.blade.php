@@ -30,7 +30,7 @@
             <div class="flex items-center gap-1.5 overflow-x-auto">
                 @foreach($heldBills as $hb)
                     <div class="inline-flex items-center gap-1 bg-white border border-amber-300 rounded px-2 py-0.5 text-xs shadow-xs">
-                        <span class="font-semibold">{{ $hb['time'] }} (₹{{ number_format($hb['total'], 0) }})</span>
+                        <span class="font-semibold">{{ $hb['time'] }} ({{ $currency }}{{ number_format($hb['total'], 0) }})</span>
                         <button wire:click="resumeBill('{{ $hb['id'] }}')" class="text-emerald-700 hover:underline font-bold text-[11px] ml-1">Resume</button>
                         <button wire:click="cancelHeldBill('{{ $hb['id'] }}')" class="text-red-500 hover:text-red-700 text-xs ml-1">&times;</button>
                     </div>
@@ -76,8 +76,8 @@
                                         </p>
                                     </div>
                                     <div class="text-right shrink-0">
-                                        <span class="font-mono font-bold text-emerald-700">₹{{ number_format($p->selling_price, 2) }}</span>
-                                        <span class="block text-[10px] text-slate-400 line-through">₹{{ number_format($p->mrp, 2) }}</span>
+                                        <span class="font-mono font-bold text-emerald-700">{{ $currency }}{{ number_format($p->selling_price, 2) }}</span>
+                                        <span class="block text-[10px] text-slate-400 line-through">{{ $currency }}{{ number_format($p->mrp, 2) }}</span>
                                     </div>
                                 </div>
                             @endforeach
@@ -138,7 +138,7 @@
                                            class="w-14 px-1 py-1 text-center font-mono border border-slate-200 rounded text-xs focus:ring-1 focus:ring-emerald-500">
                                 </td>
                                 <td class="px-3 py-2 text-right font-mono font-bold text-slate-900">
-                                    ₹{{ number_format($item['total_price'], 2) }}
+                                    {{ $currency }}{{ number_format($item['total_price'], 2) }}
                                 </td>
                                 <td class="px-2 py-2 text-center">
                                     <button type="button" wire:click="removeFromCart({{ $index }})"
@@ -198,7 +198,7 @@
                             class="flex-1 px-2.5 py-1.5 border border-slate-300 rounded text-xs bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500">
                         @foreach($customers as $c)
                             <option value="{{ $c->id }}">
-                                {{ $c->name }} ({{ $c->mobile }}) {{ $c->current_balance > 0 ? '• Udhaar: ₹' . number_format($c->current_balance, 0) : '' }}
+                                {{ $c->name }} ({{ $c->mobile }}) {{ $c->current_balance > 0 ? '• Udhaar: {{ $currency }}' . number_format($c->current_balance, 0) : '' }}
                             </option>
                         @endforeach
                     </select>
@@ -211,14 +211,14 @@
                 <div class="space-y-2 text-xs border-b border-slate-100 pb-3">
                     <div class="flex items-center justify-between text-slate-600">
                         <span>Items Subtotal:</span>
-                        <span class="font-mono font-semibold text-slate-900">₹{{ number_format($this->subtotal, 2) }}</span>
+                        <span class="font-mono font-semibold text-slate-900">{{ $currency }}{{ number_format($this->subtotal, 2) }}</span>
                     </div>
 
                     <div class="flex items-center justify-between text-slate-600">
                         <span class="flex items-center gap-1">
                             Bill Discount:
                             <select wire:model.live="discountType" class="text-[10px] border border-slate-200 rounded px-1 py-0.5 bg-slate-50">
-                                <option value="fixed">₹ (Flat)</option>
+                                <option value="fixed">{{ $currency }} (Flat)</option>
                                 <option value="percent">% (Pct)</option>
                             </select>
                         </span>
@@ -231,13 +231,13 @@
                     @if($this->calculatedDiscount > 0)
                         <div class="flex items-center justify-between text-emerald-700 font-medium">
                             <span>Discount Applied:</span>
-                            <span class="font-mono">- ₹{{ number_format($this->calculatedDiscount, 2) }}</span>
+                            <span class="font-mono">- {{ $currency }}{{ number_format($this->calculatedDiscount, 2) }}</span>
                         </div>
                     @endif
 
                     <div class="flex items-center justify-between text-slate-600">
                         <span>Total GST (Item taxes):</span>
-                        <span class="font-mono font-medium text-slate-700">₹{{ number_format($this->taxTotal, 2) }}</span>
+                        <span class="font-mono font-medium text-slate-700">{{ $currency }}{{ number_format($this->taxTotal, 2) }}</span>
                     </div>
 
                     <div class="flex items-center justify-between text-slate-600">
@@ -253,7 +253,7 @@
                 <div class="bg-slate-50 border border-slate-200 rounded p-3 text-center">
                     <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Grand Total (Net Payable)</div>
                     <div class="text-3xl font-extrabold text-emerald-700 font-mono mt-0.5">
-                        ₹{{ number_format($this->grandTotal, 2) }}
+                        {{ $currency }}{{ number_format($this->grandTotal, 2) }}
                     </div>
                 </div>
 
@@ -296,21 +296,21 @@
                         <div class="text-[10px] font-bold text-amber-900 uppercase">Split Amounts Breakdown</div>
                         <div class="grid grid-cols-2 gap-2">
                             <div>
-                                <label class="text-[10px] text-slate-600">Cash ₹</label>
+                                <label class="text-[10px] text-slate-600">Cash {{ $currency }}</label>
                                 <input type="number" step="1" wire:model.live="splitCash" class="w-full px-2 py-1 border border-slate-300 rounded font-mono text-xs">
                             </div>
                             <div>
-                                <label class="text-[10px] text-slate-600">UPI ₹</label>
+                                <label class="text-[10px] text-slate-600">UPI {{ $currency }}</label>
                                 <input type="number" step="1" wire:model.live="splitUpi" class="w-full px-2 py-1 border border-slate-300 rounded font-mono text-xs">
                             </div>
                             <div>
-                                <label class="text-[10px] text-slate-600">Card ₹</label>
+                                <label class="text-[10px] text-slate-600">Card {{ $currency }}</label>
                                 <input type="number" step="1" wire:model.live="splitCard" class="w-full px-2 py-1 border border-slate-300 rounded font-mono text-xs">
                             </div>
                             <div>
-                                <label class="text-[10px] text-slate-600">Balance as Udhaar ₹</label>
+                                <label class="text-[10px] text-slate-600">Balance as Udhaar {{ $currency }}</label>
                                 <div class="px-2 py-1 bg-white border border-slate-200 rounded font-mono text-xs font-bold text-red-600">
-                                    ₹{{ number_format(max(0, $this->grandTotal - ((float)$splitCash + (float)$splitUpi + (float)$splitCard)), 2) }}
+                                    {{ $currency }}{{ number_format(max(0, $this->grandTotal - ((float)$splitCash + (float)$splitUpi + (float)$splitCard)), 2) }}
                                 </div>
                             </div>
                         </div>
@@ -321,7 +321,7 @@
                 @if($paymentMethod === 'cash')
                     <div class="bg-slate-50 border border-slate-200 rounded p-2.5 space-y-2">
                         <div class="flex items-center justify-between text-xs">
-                            <label class="font-medium text-slate-700">Cash Received ₹:</label>
+                            <label class="font-medium text-slate-700">Cash Received {{ $currency }}:</label>
                             <input type="number" step="1" wire:model.live="paidAmount"
                                    class="w-28 text-right px-2 py-1 border border-slate-300 rounded font-mono font-bold text-xs">
                         </div>
@@ -331,7 +331,7 @@
                             @foreach([100, 200, 500, 1000, 2000] as $note)
                                 <button type="button" wire:click="$set('paidAmount', {{ $note }})"
                                         class="px-2 py-0.5 bg-white hover:bg-slate-100 border border-slate-200 rounded text-[11px] font-mono text-slate-700">
-                                    +₹{{ $note }}
+                                    +{{ $currency }}{{ $note }}
                                 </button>
                             @endforeach
                             <button type="button" wire:click="$set('paidAmount', {{ $this->grandTotal }})"
@@ -345,7 +345,7 @@
                             <div class="flex items-center justify-between pt-1 border-t border-slate-200 text-xs">
                                 <span class="text-slate-600 font-medium">Return Change:</span>
                                 <span class="font-mono font-extrabold text-blue-700 text-sm">
-                                    ₹{{ number_format((float) $paidAmount - $this->grandTotal, 2) }}
+                                    {{ $currency }}{{ number_format((float) $paidAmount - $this->grandTotal, 2) }}
                                 </span>
                             </div>
                         @endif

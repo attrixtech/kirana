@@ -7,12 +7,12 @@
         <div class="flex items-center gap-4">
             <div>
                 <span class="text-xs text-slate-500 font-medium">Today's Sales:</span>
-                <span class="text-base font-bold font-mono text-emerald-700 ml-1">₹{{ number_format($todayTotal, 2) }}</span>
+                <span class="text-base font-bold font-mono text-emerald-700 ml-1">{{ $currency }}{{ number_format($todayTotal, 2) }}</span>
             </div>
             <div class="h-4 w-px bg-slate-200"></div>
             <div>
                 <span class="text-xs text-slate-500 font-medium">This Month:</span>
-                <span class="text-base font-bold font-mono text-slate-900 ml-1">₹{{ number_format($monthTotal, 2) }}</span>
+                <span class="text-base font-bold font-mono text-slate-900 ml-1">{{ $currency }}{{ number_format($monthTotal, 2) }}</span>
             </div>
         </div>
 
@@ -116,13 +116,13 @@
                             </span>
                         </td>
                         <td class="px-3 py-2.5 text-right font-mono font-bold text-slate-900">
-                            ₹{{ number_format($sale->grand_total, 2) }}
+                            {{ $currency }}{{ number_format($sale->grand_total, 2) }}
                         </td>
                         <td class="px-3 py-2.5 text-right font-mono text-emerald-700">
-                            ₹{{ number_format($sale->paid_amount, 2) }}
+                            {{ $currency }}{{ number_format($sale->paid_amount, 2) }}
                         </td>
                         <td class="px-3 py-2.5 text-right font-mono {{ $sale->due_amount > 0 ? 'text-red-600 font-bold' : 'text-slate-400' }}">
-                            ₹{{ number_format($sale->due_amount, 2) }}
+                            {{ $currency }}{{ number_format($sale->due_amount, 2) }}
                         </td>
                         <td class="px-3 py-2.5 text-center">
                             @if($sale->status === 'cancelled')
